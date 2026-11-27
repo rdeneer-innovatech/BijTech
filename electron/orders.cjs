@@ -1,6 +1,3 @@
-// Prompt: clicking Order should read all GitHub issues and create one big order.
-// Reason: turn the submitted issue bodies into customer order paths without
-// exposing the former hard-coded GitHub token in the renderer.
 function ordersFromIssues(issues) {
   const orders = [];
   for (const issue of issues) {

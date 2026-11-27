@@ -1,6 +1,3 @@
-// Prompt: calculate prices like the OrderManager application.
-// Reason: assign each newly added item the cart-total difference, excluding
-// delivery until the final per-person totals are calculated.
 function itemPriceFromCart(cartTotal, deliveryFee, completedItemsTotal) {
   const price = Number(cartTotal) - Number(deliveryFee) - Number(completedItemsTotal);
   return Math.round(price * 100) / 100;

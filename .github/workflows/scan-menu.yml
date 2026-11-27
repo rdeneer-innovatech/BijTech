@@ -1,14 +1,15 @@
 # Prompt: make a GitHub Action (manual) that does the scan on a Windows runner and updates MainItems.js.
 # Reason: let maintainers regenerate the tracked menu data on demand without using a local desktop setup.
-name: Scan Thuisbezorgd menu
+# Prompt: mirror Bij Us for BijTech. Reason: the workflow must scan the new restaurant.
+name: Scan Bij Us menu
 
 on:
   workflow_dispatch:
     inputs:
       menu_url:
-        description: Thuisbezorgd menu URL to scan
+        description: Bij Us menu URL to scan
         required: true
-        default: https://www.thuisbezorgd.nl/menu/bufkes-plein-1992
+        default: https://www.bijus.nl/
         type: string
 
 # Prompt: make a GitHub Action (manual) that does the scan on a Windows runner and updates MainItems.js.
@@ -25,21 +26,24 @@ jobs:
         with:
           ref: ${{ github.ref }}
 
-      # Prompt: make a GitHub Action (manual) that does the scan on a Windows runner and updates MainItems.js.
-      # Reason: run the existing standard-library scraper while deliberately leaving image assets unchanged.
+      # Prompt: mirror Bij Us for BijTech. Reason: fetch current product images as well as menu data.
+      # Prompt: scan Bij Us for BijTech. Reason: pass the URL as data and invoke the new scraper.
       - name: Scan menu
         shell: pwsh
-        run: py -3 scrape_thuisbezorgd.py "${{ inputs.menu_url }}" --out . --no-images
+        env:
+          MENU_URL: ${{ inputs.menu_url }}
+        run: py -3 scrape_bijus.py $env:MENU_URL --out .
 
       # Prompt: make a GitHub Action (manual) that does the scan on a Windows runner and updates MainItems.js.
       # Reason: publish the generated menu only when its content changed, avoiding empty commits.
       - name: Commit updated MainItems.js
         shell: pwsh
         run: |
-          if (-not (git diff --quiet -- MainItems.js)) {
+          # Prompt: mirror Bij Us for BijTech. Reason: include new product images in the published menu.
+          git add MainItems.js img/bijus-*
+          if (-not (git diff --cached --quiet)) {
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add MainItems.js
             git commit -m "chore: update scanned menu"
             git push origin "HEAD:${{ github.ref }}"
           }

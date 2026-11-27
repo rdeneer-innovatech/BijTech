@@ -28,10 +28,11 @@
       <h2>Scan a menu</h2>
       <p>This updates the menu used by Order.</p>
       <form id="scan-form">
-        <label for="url">Thuisbezorgd menu URL</label>
+        <!-- Prompt: scan Bij Us for BijTech. Reason: the scanner now accepts the Bij Us homepage. -->
+        <label for="url">Bij Us menu URL</label>
         <!-- Prompt: when scanning use the default url https://www.thuisbezorgd.nl/menu/bufkes-plein-1992.
              Reason: prefill the usual restaurant menu while allowing the operator to replace it. -->
-        <input id="url" type="url" value="https://www.thuisbezorgd.nl/menu/bufkes-plein-1992" placeholder="https://www.thuisbezorgd.nl/menu/..." required>
+        <input id="url" type="url" value="https://www.bijus.nl/" placeholder="https://www.bijus.nl/" required>
         <label class="checkbox"><input id="images" type="checkbox" checked> Download menu images</label>
         <button id="start" type="submit">Start scan</button>
       </form>

@@ -475,15 +475,8 @@
   }
   const perCustomer = new Map();
   for (const line of pricedLines) perCustomer.set(line.customer, (perCustomer.get(line.customer) || 0) + line.price);
-  // Prompt: report item subtotals and the cart's own delivery charge.
-  // Reason: the delivery fee is set by the site at checkout, not by this app, so
-  // dividing a configured guess across customers invented a per-person fee that
-  // did not exist. The basket states the real charge, so it is read from there
-  // and shown once against the whole order instead of being split.
   const shipping = cartDeliveryFee();
-  for (const [customer, itemTotal] of perCustomer) {
-    report('total', `${customer}: EUR ${itemTotal.toFixed(2)} (items only; delivery is charged once for the order).`);
-  }
+  for (const [customer, itemTotal] of perCustomer) { report('total', `${customer}: EUR ${itemTotal.toFixed(2)} (items only; delivery is charged once for the order).`); }
   if (shipping !== null) {
     report('delivery', `Delivery charged by the restaurant: EUR ${shipping.toFixed(2)} for the whole order.`);
   } else if (Number.isFinite(deliveryFee) && deliveryFee > 0) {
@@ -491,11 +484,7 @@
     // the real charge, so it is never presented as the amount actually billed.
     report('delivery', `The restaurant's delivery charge could not be read; the configured estimate is EUR ${deliveryFee.toFixed(2)}.`);
   }
-  // Prompt: use OrderAccount.txt details in the payment summary.
-  // Reason: retain the OrderManager account-holder and payment-method behaviour.
   if (account) report('account', `Payment method: ${account.paymentMethod}; transfer details: ${account.accountHolder}, ${account.iban}.`);
-  // Prompt: enter the general remark on the order.
-  // Reason: it is one remark for the whole office lunch, matching the single
   // AccountHolder/IBAN in OrderAccount.txt rather than a per-customer note.
   if (remark) {
     // The cart shows a link ("Opmerking toevoegen") that reveals the field, so
@@ -527,11 +516,6 @@
     report('remark', 'No remark is configured, so none was entered.');
   }
 
-  // Prompt: hand the filled cart to a human instead of paying.
-  // Reason: this automation must never complete a purchase, so it stops here
-  // with the address and remark in place and the operator confirms payment.
-  // Prompt: count real adds, not prices, when deciding what to report.
-  // Reason: a price lookup can fail while the item is in the cart, and reporting
   // "no items were added" then would tell the operator the opposite of the truth.
   if (addressFailed) {
     report('stopped', 'Stopped before payment because the delivery address could not be set.');
@@ -541,6 +525,4 @@
     report('stopped', `Stopped before payment with ${addedCount} item${addedCount === 1 ? '' : 's'} in the cart. Review the order and confirm payment yourself.`);
   }
   report('done', 'The combined cart and price breakdown are ready for review. Payment was not confirmed.');
-// Prompt: pass orders, delivery fee, account, address and remark to the cart automation.
-// Reason: preserve the data shape supplied by Electron for price calculation.
 })(window.techkesOrderData);

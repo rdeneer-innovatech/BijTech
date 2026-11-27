@@ -1,935 +1,745 @@
-// Prompt: match HierderTechje/MainItems.js, with extras and Standaard beneath each option.
-// Reason: expose actual choices and allow optional changes to be skipped.
+// Prompt: mirror the Bij Us menu for BijTech.
+// Reason: expose its products and independent customization choices.
 AllMainItems = {
-	"IMG": "./img/logo.png",
-	"Bufkes specials": [
-		{
-			"IMG": "'./img/bufkes specials.jpg'",
-			"Broodje shrimp deluxe": [
-				{
-					"IMG": "'./img/broodje shrimp deluxe.jpg'",
-					"Petit pain wit": [
-						{
-							"IMG": "'./img/petit pain wit.jpg'"
-						}
-					],
-					"Petit pain bruin": [
-						{
-							"IMG": "'./img/petit pain bruin.jpg'"
-						}
-					],
-					"Extra groot wit": [
-						{
-							"IMG": "'./img/extra groot wit.jpg'"
-						}
-					],
-					"Extra groot bruin": [
-						{
-							"IMG": "'./img/extra groot bruin.jpg'"
-						}
-					]
-				}
-			]
-		}
-	],
+	"IMG": "./img/bijus-logo.png",
 	"Warme broodjes": [
 		{
-			"IMG": "'./img/warme broodjes.jpg'",
-			"Broodje werrem sjink": [
+			"IMG": "'./img/bijus-logo.png'",
+			"Broodje B.C.L.T.C.": [
 				{
-					"IMG": "'./img/broodje werrem sjink.jpg'",
-					"Petit pain wit": [
+					"IMG": "'./img/bijus-13.jpg'",
+					"OPTIONS": [
 						{
-							"IMG": "'./img/petit pain wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
 							]
-						}
-					],
-					"Petit pain bruin": [
+						},
 						{
-							"IMG": "'./img/petit pain bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Extra kip",
+								"Extra spek",
+								"Extra kaas",
+								"Extra saus"
 							]
-						}
-					],
-					"Extra groot wit": [
+						},
 						{
-							"IMG": "'./img/extra groot wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Zonder sla",
+								"Zonder tomaat",
+								"Zonder kaas",
+								"Zonder spek",
+								"Zonder saus"
 							]
-						}
-					],
-					"Extra groot bruin": [
+						},
 						{
-							"IMG": "'./img/extra groot bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
 							]
 						}
 					]
 				}
 			],
-			"Broodje falafel": [
+			"Broodje gehaktbal": [
 				{
-					"IMG": "'./img/broodje falafel.jpg'"
-				}
-			],
-			"Broodje Bufburger": [
-				{
-					"IMG": "'./img/broodje bufburger.jpg'",
-					"Petit pain wit": [
+					"IMG": "'./img/bijus-14.jpg'",
+					"OPTIONS": [
 						{
-							"IMG": "'./img/petit pain wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
 							]
-						}
-					],
-					"Petit pain bruin": [
+						},
 						{
-							"IMG": "'./img/petit pain bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Kaas",
+								"Sla",
+								"Tomaat",
+								"Komkommer",
+								"Ui",
+								"Krokante uitjes",
+								"Augurk",
+								"Jalapeño"
 							]
-						}
-					],
-					"Extra groot wit": [
+						},
 						{
-							"IMG": "'./img/extra groot wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
 							]
-						}
-					],
-					"Extra groot bruin": [
+						},
 						{
-							"IMG": "'./img/extra groot bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
 							]
 						}
 					]
 				}
 			],
-			"Broodje Limburger": [
+			"B.C.L.T.C. Halal": [
 				{
-					"IMG": "'./img/broodje limburger.jpg'",
-					"Petit pain wit": [
+					"IMG": "'./img/bijus-33.jpg'",
+					"OPTIONS": [
 						{
-							"IMG": "'./img/petit pain wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
 							]
-						}
-					],
-					"Petit pain bruin": [
+						},
 						{
-							"IMG": "'./img/petit pain bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Extra kip",
+								"Extra kaas",
+								"Extra kalkoenspek",
+								"Extra saus"
 							]
-						}
-					],
-					"Extra groot wit": [
+						},
 						{
-							"IMG": "'./img/extra groot wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Zonder sla",
+								"Zonder tomaat",
+								"Zonder kaas",
+								"Zonder kalkoenspek",
+								"Zonder saus"
 							]
-						}
-					],
-					"Extra groot bruin": [
+						},
 						{
-							"IMG": "'./img/extra groot bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
 							]
 						}
 					]
 				}
 			],
-			"Broodje Oosterse kip": [
+			"Broodje Cheddar Kip": [
 				{
-					"IMG": "'./img/broodje oosterse kip.jpg'",
-					"Petit pain wit": [
+					"IMG": "'./img/bijus-74.jpg'",
+					"OPTIONS": [
 						{
-							"IMG": "'./img/petit pain wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
 							]
-						}
-					],
-					"Petit pain bruin": [
+						},
 						{
-							"IMG": "'./img/petit pain bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Extra kip",
+								"Extra cheddarsaus",
+								"Extra nacho's",
+								"Extra jalapeño",
+								"Augurk",
+								"Krokante uitjes"
 							]
-						}
-					],
-					"Extra groot wit": [
+						},
 						{
-							"IMG": "'./img/extra groot wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Zonder sla",
+								"Zonder ui",
+								"Zonder jalapeño",
+								"Zonder nachos"
 							]
-						}
-					],
-					"Extra groot bruin": [
+						},
 						{
-							"IMG": "'./img/extra groot bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
 							]
 						}
 					]
 				}
 			],
-			"Broodje Limburger speciaal": [
+			"Broodje Hot Honey Kip": [
 				{
-					"IMG": "'./img/broodje limburger speciaal.jpg'",
-					"Petit pain wit": [
+					"IMG": "'./img/bijus-75.jpg'",
+					"OPTIONS": [
 						{
-							"IMG": "'./img/petit pain wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
 							]
-						}
-					],
-					"Petit pain bruin": [
+						},
 						{
-							"IMG": "'./img/petit pain bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Extra kip",
+								"Kaas",
+								"Jalapeño"
 							]
-						}
-					],
-					"Extra groot wit": [
+						},
 						{
-							"IMG": "'./img/extra groot wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Zonder sla",
+								"Zonder augurk",
+								"Zonder rode ui",
+								"Zonder krokante ui"
 							]
-						}
-					],
-					"Extra groot bruin": [
+						},
 						{
-							"IMG": "'./img/extra groot bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
 							]
 						}
 					]
 				}
 			],
-			"Broodje Bufkesbal": [
+			"Broodje kipsate": [
 				{
-					"IMG": "'./img/broodje bufkesbal.jpg'",
-					"Petit pain wit": [
+					"IMG": "'./img/bijus-12.jpg'",
+					"OPTIONS": [
 						{
-							"IMG": "'./img/petit pain wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
 							]
-						}
-					],
-					"Petit pain bruin": [
+						},
 						{
-							"IMG": "'./img/petit pain bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Extra kip",
+								"Extra satésaus",
+								"Jalapeño"
 							]
-						}
-					],
-					"Extra groot wit": [
+						},
 						{
-							"IMG": "'./img/extra groot wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Zonder atjar",
+								"Zonder krokante ui"
 							]
-						}
-					],
-					"Extra groot bruin": [
+						},
 						{
-							"IMG": "'./img/extra groot bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
 							]
 						}
 					]
 				}
 			],
-			"Broodje Valkenburger": [
+			"Broodje Ceasar Kip": [
 				{
-					"IMG": "'./img/broodje valkenburger.jpg'",
-					"Petit pain wit": [
+					"IMG": "'./img/bijus-49.jpg'",
+					"OPTIONS": [
 						{
-							"IMG": "'./img/petit pain wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
 							]
-						}
-					],
-					"Petit pain bruin": [
+						},
 						{
-							"IMG": "'./img/petit pain bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Extra kip",
+								"Extra ceasar saus",
+								"Extra parmezaanse kaas"
 							]
-						}
-					],
-					"Extra groot wit": [
+						},
 						{
-							"IMG": "'./img/extra groot wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Zonder sla",
+								"Zonder komkommer",
+								"Zonder ui",
+								"Zonder parmezaan"
 							]
-						}
-					],
-					"Extra groot bruin": [
+						},
 						{
-							"IMG": "'./img/extra groot bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
 							]
 						}
 					]
 				}
 			],
-			"Broodje omelet met bacon": [
+			"Broodje omelet": [
 				{
-					"IMG": "'./img/broodje omelet met bacon.jpg'",
-					"Petit pain wit": [
+					"IMG": "'./img/bijus-5.jpg'",
+					"OPTIONS": [
 						{
-							"IMG": "'./img/petit pain wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
 							]
-						}
-					],
-					"Petit pain bruin": [
+						},
 						{
-							"IMG": "'./img/petit pain bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Spek",
+								"Kaas",
+								"Kalkoenspek (halal)",
+								"Champignon"
 							]
-						}
-					],
-					"Extra groot wit": [
+						},
 						{
-							"IMG": "'./img/extra groot wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
 							]
-						}
-					],
-					"Extra groot bruin": [
+						},
 						{
-							"IMG": "'./img/extra groot bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
 							]
 						}
 					]
 				}
 			],
-			"Bufkes worstenbroodje": [
+			"Broodje pulled pork": [
 				{
-					"IMG": "'./img/bufkes worstenbroodje.jpg'"
-				}
-			],
-			"Broodje Bufkes trio extra groot": [
-				{
-					"IMG": "'./img/broodje bufkes trio extra groot.jpg'",
-					"Extra groot wit": [
+					"IMG": "'./img/bijus-6.jpg'",
+					"OPTIONS": [
 						{
-							"IMG": "'./img/extra groot wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
 							]
-						}
-					],
-					"Extra groot bruin": [
+						},
 						{
-							"IMG": "'./img/extra groot bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Extra pulled pork",
+								"Extra jalapenõ",
+								"Extra augurk"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Zonder ui",
+								"Zonder augurk",
+								"Zonder jalapeño"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
 							]
 						}
 					]
 				}
 			],
-			"Broodje kipkrokant": [
+			"Broodje beenham": [
 				{
-					"IMG": "'./img/broodje kipkrokant.jpg'",
-					"Petit pain wit": [
+					"IMG": "'./img/bijus-15.jpg'",
+					"OPTIONS": [
 						{
-							"IMG": "'./img/petit pain wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
 							]
-						}
-					],
-					"Petit pain bruin": [
+						},
 						{
-							"IMG": "'./img/petit pain bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Exta beenham",
+								"Augurk",
+								"Jalapeño",
+								"Krokante uitjes"
 							]
-						}
-					],
-					"Extra groot wit": [
+						},
 						{
-							"IMG": "'./img/extra groot wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Zonder sla",
+								"Zonder tomaat",
+								"Zonder komkommer",
+								"Zonder ui"
 							]
-						}
-					],
-					"Extra groot bruin": [
+						},
 						{
-							"IMG": "'./img/extra groot bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
 							]
 						}
 					]
 				}
 			],
-			"Broodje kipkrokant Hawai": [
+			"Broodje Falafel": [
 				{
-					"IMG": "'./img/broodje kipkrokant hawai.jpg'",
-					"Petit pain wit": [
+					"IMG": "'./img/bijus-35.jpg'",
+					"OPTIONS": [
 						{
-							"IMG": "'./img/petit pain wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
 							]
-						}
-					],
-					"Petit pain bruin": [
+						},
 						{
-							"IMG": "'./img/petit pain bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Extra falafel",
+								"Extra hummus"
 							]
-						}
-					],
-					"Extra groot wit": [
+						},
 						{
-							"IMG": "'./img/extra groot wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Zonder sla",
+								"Zonder tomaat",
+								"Zonder ui",
+								"Zonder augurk"
 							]
-						}
-					],
-					"Extra groot bruin": [
+						},
 						{
-							"IMG": "'./img/extra groot bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
 							]
-						}
-					]
-				}
-			],
-			"Broodje grillworst deluxe": [
-				{
-					"IMG": "'./img/broodje grillworst deluxe.jpg'"
-				}
-			],
-			"Broodje sticky BBQ": [
-				{
-					"IMG": "'./img/broodje sticky bbq.jpg'",
-					"Petit pain wit": [
+						},
 						{
-							"IMG": "'./img/petit pain wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
-							]
-						}
-					],
-					"Petit pain bruin": [
-						{
-							"IMG": "'./img/petit pain bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
-							]
-						}
-					],
-					"Extra groot wit": [
-						{
-							"IMG": "'./img/extra groot wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
-							]
-						}
-					],
-					"Extra groot bruin": [
-						{
-							"IMG": "'./img/extra groot bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
-							]
-						}
-					]
-				}
-			],
-			"Broodje spicy chicken mango": [
-				{
-					"IMG": "'./img/broodje spicy chicken mango.jpg'",
-					"Petit pain wit": [
-						{
-							"IMG": "'./img/petit pain wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
-							]
-						}
-					],
-					"Petit pain bruin": [
-						{
-							"IMG": "'./img/petit pain bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
-							]
-						}
-					],
-					"Extra groot wit": [
-						{
-							"IMG": "'./img/extra groot wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
-							]
-						}
-					],
-					"Extra groot bruin": [
-						{
-							"IMG": "'./img/extra groot bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
-							]
-						}
-					]
-				}
-			],
-			"Broodje Bourgondisch spek": [
-				{
-					"IMG": "'./img/broodje bourgondisch spek.jpg'"
-				}
-			],
-			"Broodje spicy chunks": [
-				{
-					"IMG": "'./img/broodje spicy chunks.jpg'",
-					"Petit pain wit": [
-						{
-							"IMG": "'./img/petit pain wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
-							]
-						}
-					],
-					"Petit pain bruin": [
-						{
-							"IMG": "'./img/petit pain bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
-							]
-						}
-					],
-					"Extra groot wit": [
-						{
-							"IMG": "'./img/extra groot wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
-							]
-						}
-					],
-					"Extra groot bruin": [
-						{
-							"IMG": "'./img/extra groot bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
 							]
 						}
 					]
@@ -939,930 +749,1308 @@ AllMainItems = {
 	],
 	"Koude broodjes": [
 		{
-			"IMG": "'./img/koude broodjes.jpg'",
+			"IMG": "'./img/bijus-logo.png'",
+			"Broodje carpaccio": [
+				{
+					"IMG": "'./img/bijus-2.jpg'",
+					"OPTIONS": [
+						{
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Extra carpaccio",
+								"Extra truffelmayonaise",
+								"Extra parmezaanse kaas",
+								"Extra pijnboompitten"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Zonder rucola",
+								"Zonder pijnboompitten",
+								"Zonder parmezaan"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
+							]
+						}
+					]
+				}
+			],
 			"Broodje gezond": [
 				{
-					"IMG": "'./img/broodje gezond.jpg'",
-					"Petit pain wit": [
+					"IMG": "'./img/bijus-1.jpg'",
+					"OPTIONS": [
 						{
-							"IMG": "'./img/petit pain wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
 							]
-						}
-					],
-					"Petit pain bruin": [
+						},
 						{
-							"IMG": "'./img/petit pain bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Extra eiersalade",
+								"Extra kaas",
+								"Extra ham"
 							]
-						}
-					],
-					"Extra groot wit": [
+						},
 						{
-							"IMG": "'./img/extra groot wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Zonder sla",
+								"Zonder tomaat",
+								"Zonder komkommer",
+								"Zonder ham",
+								"Zonder kaas"
 							]
-						}
-					],
-					"Extra groot bruin": [
+						},
 						{
-							"IMG": "'./img/extra groot bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
 							]
-						}
-					]
-				}
-			],
-			"Broodje mozzarella tomaat": [
-				{
-					"IMG": "'./img/broodje mozzarella tomaat.jpg'",
-					"Petit pain wit": [
+						},
 						{
-							"IMG": "'./img/petit pain wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
-							]
-						}
-					],
-					"Petit pain bruin": [
-						{
-							"IMG": "'./img/petit pain bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
-							]
-						}
-					],
-					"Extra groot wit": [
-						{
-							"IMG": "'./img/extra groot wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
-							]
-						}
-					],
-					"Extra groot bruin": [
-						{
-							"IMG": "'./img/extra groot bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
 							]
 						}
 					]
 				}
 			],
-			"Broodje huisgemaakte tonijnsalade": [
+			"Broodje gezond kip": [
 				{
-					"IMG": "'./img/broodje huisgemaakte tonijnsalade.jpg'",
-					"Petit pain wit": [
+					"IMG": "'./img/bijus-41.jpg'",
+					"OPTIONS": [
 						{
-							"IMG": "'./img/petit pain wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
 							]
-						}
-					],
-					"Petit pain bruin": [
+						},
 						{
-							"IMG": "'./img/petit pain bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Extra eiersalade",
+								"Extra kip",
+								"Extra kaas"
 							]
-						}
-					],
-					"Extra groot wit": [
+						},
 						{
-							"IMG": "'./img/extra groot wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Zonder sla",
+								"Zonder tomaat",
+								"Zonder komkommer",
+								"Zonder kip",
+								"Zonder kaas"
 							]
-						}
-					],
-					"Extra groot bruin": [
+						},
 						{
-							"IMG": "'./img/extra groot bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Extra saus": [
-								{
-									"IMG": "'./img/extra saus.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
 							]
-						}
-					]
-				}
-			],
-			"Broodje gerookte zalm met kruidenkaas": [
-				{
-					"IMG": "'./img/broodje gerookte zalm met kruidenkaas.jpg'",
-					"Petit pain wit": [
+						},
 						{
-							"IMG": "'./img/petit pain wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Met mosterd-dille dressing": [
-								{
-									"IMG": "'./img/met mosterd-dille dressing.jpg'"
-								}
-							],
-							"Met remoulade": [
-								{
-									"IMG": "'./img/met remoulade.jpg'"
-								}
-							]
-						}
-					],
-					"Petit pain bruin": [
-						{
-							"IMG": "'./img/petit pain bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Met mosterd-dille dressing": [
-								{
-									"IMG": "'./img/met mosterd-dille dressing.jpg'"
-								}
-							],
-							"Met remoulade": [
-								{
-									"IMG": "'./img/met remoulade.jpg'"
-								}
-							]
-						}
-					],
-					"Extra groot wit": [
-						{
-							"IMG": "'./img/extra groot wit.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Met mosterd-dille dressing": [
-								{
-									"IMG": "'./img/met mosterd-dille dressing.jpg'"
-								}
-							],
-							"Met remoulade": [
-								{
-									"IMG": "'./img/met remoulade.jpg'"
-								}
-							]
-						}
-					],
-					"Extra groot bruin": [
-						{
-							"IMG": "'./img/extra groot bruin.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Met mosterd-dille dressing": [
-								{
-									"IMG": "'./img/met mosterd-dille dressing.jpg'"
-								}
-							],
-							"Met remoulade": [
-								{
-									"IMG": "'./img/met remoulade.jpg'"
-								}
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
 							]
 						}
 					]
 				}
 			],
-			"Broodje rundercarpaccio": [
+			"Pittige Kip": [
 				{
-					"IMG": "'./img/broodje rundercarpaccio.jpg'",
-					"Balsamico dressing": [
+					"IMG": "'./img/bijus-39.jpg'",
+					"OPTIONS": [
 						{
-							"IMG": "'./img/balsamico dressing.jpg'"
-						}
-					],
-					"Truffelmayonaise": [
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
+							]
+						},
 						{
-							"IMG": "'./img/truffelmayonaise.jpg'"
+							"type": "checkbox",
+							"choices": [
+								"Extra kip",
+								"Extra saus"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Zonder sla",
+								"Zonder tomaat",
+								"Zonder komkommer",
+								"Zonder ui"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
+							]
 						}
 					]
 				}
 			],
-			"Broodje brie met vijgenjam": [
+			"Kerrie-Kip": [
 				{
-					"IMG": "'./img/broodje brie met vijgenjam.jpg'"
-				}
-			],
-			"Broodje huisgemaakte eiersalade met spek": [
-				{
-					"IMG": "'./img/broodje huisgemaakte eiersalade met spek.jpg'",
-					"Standaard": [
+					"IMG": "'./img/bijus-38.jpg'",
+					"OPTIONS": [
 						{
-							"IMG": "'./img/standaard.jpg'"
-						}
-					],
-					"Zonder spek": [
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
+							]
+						},
 						{
-							"IMG": "'./img/zonder spek.jpg'"
+							"type": "checkbox",
+							"choices": [
+								"Extra kip",
+								"Extra saus"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Zonder sla",
+								"Zonder tomaat",
+								"Zonder ui",
+								"Zonder augurk"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
+							]
 						}
 					]
 				}
 			],
-			"Broodje filet americain": [
+			"Pesto-Kip": [
 				{
-					"IMG": "'./img/broodje filet americain.jpg'"
+					"IMG": "'./img/bijus-37.jpg'",
+					"OPTIONS": [
+						{
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Extra kip",
+								"Extra pesto",
+								"Extra pijnboompitten"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Zonder sla",
+								"Zonder tomaat",
+								"Zonder pijnboompitten"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
+							]
+						}
+					]
 				}
 			],
-			"Broodje filet americain Martino": [
+			"Kip en kalkoen": [
 				{
-					"IMG": "'./img/broodje filet americain martino.jpg'"
+					"IMG": "'./img/bijus-50.jpg'",
+					"OPTIONS": [
+						{
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Extra kip",
+								"Extra saus",
+								"Extra kalkoenspek",
+								"Extra augurk"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Zonder sla",
+								"Zonder augurk",
+								"Zonder kalkoenspek"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
+							]
+						}
+					]
 				}
 			],
-			"Broodje muhammara": [
+			"Broodje avocado": [
 				{
-					"IMG": "'./img/broodje muhammara.jpg'"
+					"IMG": "'./img/bijus-3.jpg'",
+					"OPTIONS": [
+						{
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Extra avocado",
+								"Extra hummus",
+								"Extra balsamico"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Zonder tomaat",
+								"Zonder komkommer",
+								"Zonder rucola",
+								"Zonder olijfolie",
+								"Zonder balsamico"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
+							]
+						}
+					]
+				}
+			],
+			"Hummus": [
+				{
+					"IMG": "'./img/bijus-36.jpg'",
+					"OPTIONS": [
+						{
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Zonder tomaat",
+								"Zonder komkommer",
+								"Zonder pijnboompitten",
+								"Zonder rucola",
+								"Zonder olijfolie"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
+							]
+						}
+					]
+				}
+			],
+			"Broodje zalm": [
+				{
+					"IMG": "'./img/bijus-4.jpg'",
+					"OPTIONS": [
+						{
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Extra zalm",
+								"Extra kruidenroomkaas",
+								"Extra ui"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Zonder komkommer",
+								"Zonder ui",
+								"Zonder rucola"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
+							]
+						}
+					]
+				}
+			],
+			"Broodje brie": [
+				{
+					"IMG": "'./img/bijus-8.jpg'",
+					"OPTIONS": [
+						{
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Extra brie",
+								"Extra spek",
+								"Extra walnoten",
+								"Extra honing",
+								"Rucola"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Zonder walnoten",
+								"Zonder honing"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
+							]
+						}
+					]
+				}
+			],
+			"Broodje caprese": [
+				{
+					"IMG": "'./img/bijus-76.jpg'",
+					"OPTIONS": [
+						{
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Extra pesto",
+								"Extra mozzarella",
+								"Extra balsamico",
+								"Extra pijnboompitten",
+								"Olijfolie"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Zonder pijnboompitten",
+								"Zonder tomaat",
+								"Zonder rucola",
+								"Zonder balsamico"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
+							]
+						}
+					]
+				}
+			],
+			"Broodje kruidenroomkaas": [
+				{
+					"IMG": "'./img/bijus-9.jpg'",
+					"OPTIONS": [
+						{
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Zonder komkommer",
+								"Zonder rucola"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
+							]
+						}
+					]
+				}
+			],
+			"Broodje eiersalade": [
+				{
+					"IMG": "'./img/bijus-10.jpg'",
+					"OPTIONS": [
+						{
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Spek",
+								"Sla",
+								"Tomaat",
+								"Komkommer",
+								"Ui",
+								"Krokante uitjes",
+								"Augurk",
+								"Jalapeño"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
+							]
+						}
+					]
+				}
+			],
+			"Broodje tonijnsalade": [
+				{
+					"IMG": "'./img/bijus-11.jpg'",
+					"OPTIONS": [
+						{
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Sla",
+								"Tomaat",
+								"Komkommer",
+								"Ui",
+								"Gekookt ei",
+								"Krokante uitjes",
+								"Augurk",
+								"Jalapeño"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
+							]
+						}
+					]
+				}
+			],
+			"Broodje filet Americain": [
+				{
+					"IMG": "'./img/bijus-16.jpg'",
+					"OPTIONS": [
+						{
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Extra ei",
+								"Extra ui"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Zonder ei",
+								"Zonder ui",
+								"Zonder peper",
+								"Zonder zout"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
+							]
+						}
+					]
+				}
+			],
+			"Broodje Martino": [
+				{
+					"IMG": "'./img/bijus-51.jpg'",
+					"OPTIONS": [
+						{
+							"type": "select",
+							"choices": [
+								"Wit stokbrood",
+								"Bruin stokbrood"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Extra ei",
+								"Extra ui",
+								"Extra martino saus"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Zonder augurk",
+								"Zonder ui",
+								"Zonder zout",
+								"Zonder peper"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Verse jus d'orange 250 ml",
+								"Verse jus d'orange 500ml",
+								"Coca Cola",
+								"Coca Cola Zero",
+								"Fanta Orange",
+								"Seven Up",
+								"Redbull",
+								"Red Bull Suikervrij",
+								"Red Bull Pink Edition",
+								"Red Bull Sea Blue Edition",
+								"Lipton Ice Tea",
+								"Lipton Ice Tea Green",
+								"Lipton Ice Tea Peach",
+								"Chaudfontaine Rood",
+								"Chaudfontaine Blauw"
+							]
+						},
+						{
+							"type": "checkbox",
+							"choices": [
+								"Red Velvet Muffin",
+								"Chocolade Muffin",
+								"Speculoos Caramel Muffin",
+								"Appel-Kaneel Muffin",
+								"Luikse Suikerwafel",
+								"Luikse suikerwafel Nutella",
+								"Poffertjes met poedersuiker",
+								"Poffertjes met Nutella",
+								"Poffertjes met stroop",
+								"Croissant",
+								"Croissant met aardbeienjam",
+								"Croissant met Nutella"
+							]
+						}
+					]
 				}
 			]
 		}
 	],
-	"Huisgemaakte soepen": [
+	"Zoetigheden": [
 		{
-			"IMG": "'./img/huisgemaakte soepen.jpg'",
-			"Champignon soep": [
+			"IMG": "'./img/bijus-logo.png'",
+			"Red Velvet muffin": [
 				{
-					"IMG": "'./img/champignon soep.jpg'",
-					"Klein": [
-						{
-							"IMG": "'./img/klein.jpg'"
-						}
-					],
-					"Groot": [
-						{
-							"IMG": "'./img/groot.jpg'"
-						}
-					]
+					"IMG": "'./img/bijus-43.jpg'",
+					"OPTIONS": []
 				}
 			],
-			"Goulashsoep": [
+			"Chocolade muffin": [
 				{
-					"IMG": "'./img/goulashsoep.jpg'"
+					"IMG": "'./img/bijus-26.jpg'",
+					"OPTIONS": []
 				}
 			],
-			"Pizza soep": [
+			"Appel-kaneel muffin": [
 				{
-					"IMG": "'./img/pizza soep.jpg'"
+					"IMG": "'./img/bijus-27.jpg'",
+					"OPTIONS": []
 				}
 			],
-			"Tomatensoep": [
+			"Speculoos Caramel muffin": [
 				{
-					"IMG": "'./img/tomatensoep.jpg'"
+					"IMG": "'./img/bijus-44.jpg'",
+					"OPTIONS": []
 				}
 			],
-			"Dagsoep": [
+			"Luikse suikerwafel": [
 				{
-					"IMG": "'./img/dagsoep.jpg'"
+					"IMG": "'./img/bijus-28.jpg'",
+					"OPTIONS": []
 				}
 			],
-			"Erwtensoep": [
+			"Luikse suikerwafel Nutella": [
 				{
-					"IMG": "'./img/erwtensoep.jpg'"
+					"IMG": "'./img/bijus-52.jpg'",
+					"OPTIONS": []
+				}
+			],
+			"Poffertjes met poedersuiker": [
+				{
+					"IMG": "'./img/bijus-53.jpg'",
+					"OPTIONS": []
+				}
+			],
+			"Poffertjes met Nutella": [
+				{
+					"IMG": "'./img/bijus-54.jpg'",
+					"OPTIONS": []
+				}
+			],
+			"Poffertjes met stroop": [
+				{
+					"IMG": "'./img/bijus-55.jpg'",
+					"OPTIONS": []
+				}
+			],
+			"Croissant": [
+				{
+					"IMG": "'./img/bijus-69.jpg'",
+					"OPTIONS": []
+				}
+			],
+			"Croissant met aardbeienjam": [
+				{
+					"IMG": "'./img/bijus-67.jpg'",
+					"OPTIONS": []
+				}
+			],
+			"Croissant met Nutella": [
+				{
+					"IMG": "'./img/bijus-68.jpg'",
+					"OPTIONS": []
 				}
 			]
 		}
 	],
-	"Bufkes flatbread": [
+	"Frisdranken": [
 		{
-			"IMG": "'./img/bufkes flatbread.jpg'",
-			"Flatbread ham-kaas": [
+			"IMG": "'./img/bijus-logo.png'",
+			"Verse jus d'orange 250 ml": [
 				{
-					"IMG": "'./img/flatbread ham-kaas.jpg'",
-					"Standaard": [
-						{
-							"IMG": "'./img/standaard.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Ketchup": [
-								{
-									"IMG": "'./img/ketchup.jpg'"
-								}
-							],
-							"Curry": [
-								{
-									"IMG": "'./img/curry.jpg'"
-								}
-							]
-						}
-					],
-					"Hawaï": [
-						{
-							"IMG": "'./img/hawaï.jpg'",
-							"Standaard": [
-								{
-									"IMG": "'./img/standaard.jpg'"
-								}
-							],
-							"Ketchup": [
-								{
-									"IMG": "'./img/ketchup.jpg'"
-								}
-							],
-							"Curry": [
-								{
-									"IMG": "'./img/curry.jpg'"
-								}
-							]
-						}
-					]
+					"IMG": "'./img/bijus-47.jpg'",
+					"OPTIONS": []
 				}
 			],
-			"Flatbread mozzarella tomaat": [
+			"Verse jus d'orange 500ml": [
 				{
-					"IMG": "'./img/flatbread mozzarella tomaat.jpg'",
-					"Standaard": [
-						{
-							"IMG": "'./img/standaard.jpg'"
-						}
-					],
-					"Ketchup": [
-						{
-							"IMG": "'./img/ketchup.jpg'"
-						}
-					],
-					"Curry": [
-						{
-							"IMG": "'./img/curry.jpg'"
-						}
-					]
+					"IMG": "'./img/bijus-48.jpg'",
+					"OPTIONS": []
 				}
 			],
-			"Flatbread taco": [
+			"Coca-Cola": [
 				{
-					"IMG": "'./img/flatbread taco.jpg'",
-					"Standaard": [
-						{
-							"IMG": "'./img/standaard.jpg'"
-						}
-					],
-					"Ketchup": [
-						{
-							"IMG": "'./img/ketchup.jpg'"
-						}
-					],
-					"Curry": [
-						{
-							"IMG": "'./img/curry.jpg'"
-						}
-					]
+					"IMG": "'./img/bijus-17.jpg'",
+					"OPTIONS": []
 				}
 			],
-			"Flatbread Oosterse kip": [
+			"Coca-Cola zero": [
 				{
-					"IMG": "'./img/flatbread oosterse kip.jpg'",
-					"Standaard": [
-						{
-							"IMG": "'./img/standaard.jpg'"
-						}
-					],
-					"Ketchup": [
-						{
-							"IMG": "'./img/ketchup.jpg'"
-						}
-					],
-					"Curry": [
-						{
-							"IMG": "'./img/curry.jpg'"
-						}
-					]
+					"IMG": "'./img/bijus-18.jpg'",
+					"OPTIONS": []
 				}
 			],
-			"Flatbread sticky BBQ": [
+			"Fanta Orange": [
 				{
-					"IMG": "'./img/flatbread sticky bbq.jpg'",
-					"Standaard": [
-						{
-							"IMG": "'./img/standaard.jpg'"
-						}
-					],
-					"Ketchup": [
-						{
-							"IMG": "'./img/ketchup.jpg'"
-						}
-					],
-					"Curry": [
-						{
-							"IMG": "'./img/curry.jpg'"
-						}
-					]
+					"IMG": "'./img/bijus-19.jpg'",
+					"OPTIONS": []
 				}
 			],
-			"Tosti Hawaï": [
+			"Seven up": [
 				{
-					"IMG": "'./img/tosti hawaï.jpg'",
-					"Standaard": [
-						{
-							"IMG": "'./img/standaard.jpg'"
-						}
-					],
-					"Ketchup": [
-						{
-							"IMG": "'./img/ketchup.jpg'"
-						}
-					],
-					"Curry": [
-						{
-							"IMG": "'./img/curry.jpg'"
-						}
-					]
+					"IMG": "'./img/bijus-20.jpg'",
+					"OPTIONS": []
 				}
 			],
-			"Flatbread werrem sjink": [
+			"Redbull": [
 				{
-					"IMG": "'./img/flatbread werrem sjink.jpg'"
-				}
-			]
-		}
-	],
-	"Loaded fries": [
-		{
-			"IMG": "'./img/loaded fries.jpg'",
-			"Loaded fries Oosterse kip": [
-				{
-					"IMG": "'./img/loaded fries oosterse kip.jpg'"
+					"IMG": "'./img/bijus-31.jpg'",
+					"OPTIONS": []
 				}
 			],
-			"Loaded fries spicy kip": [
+			"Red Bull Suikervrij ": [
 				{
-					"IMG": "'./img/loaded fries spicy kip.jpg'"
+					"IMG": "'./img/bijus-72.jpg'",
+					"OPTIONS": []
 				}
 			],
-			"Loaded fries sticky bbq": [
+			"Red Bull Sea Blue Edition": [
 				{
-					"IMG": "'./img/loaded fries sticky bbq.jpg'"
+					"IMG": "'./img/bijus-71.jpg'",
+					"OPTIONS": []
 				}
 			],
-			"Loaded fries taco": [
+			"Red Bull Pink Edition": [
 				{
-					"IMG": "'./img/loaded fries taco.jpg'"
+					"IMG": "'./img/bijus-70.jpg'",
+					"OPTIONS": []
 				}
 			],
-			"Loaded fries werrem sjink": [
+			"Lipton Ice Tea": [
 				{
-					"IMG": "'./img/loaded fries werrem sjink.jpg'"
-				}
-			]
-		}
-	],
-	"Salades to go": [
-		{
-			"IMG": "'./img/salades to go.jpg'",
-			"Gekruide kipsalade": [
-				{
-					"IMG": "'./img/gekruide kipsalade.jpg'"
+					"IMG": "'./img/bijus-21.jpg'",
+					"OPTIONS": []
 				}
 			],
-			"Salade tonijn": [
+			"Lipton Ice Tea Green": [
 				{
-					"IMG": "'./img/salade tonijn.jpg'"
+					"IMG": "'./img/bijus-22.jpg'",
+					"OPTIONS": []
 				}
 			],
-			"Salade mozzarella tomaat": [
+			"Lipton Ice Tea Peach": [
 				{
-					"IMG": "'./img/salade mozzarella tomaat.jpg'"
+					"IMG": "'./img/bijus-42.jpg'",
+					"OPTIONS": []
 				}
 			],
-			"Salade rundercarpaccio": [
+			"Chaudfontaine Rood": [
 				{
-					"IMG": "'./img/salade rundercarpaccio.jpg'",
-					"Balsamico dressing": [
-						{
-							"IMG": "'./img/balsamico dressing.jpg'"
-						}
-					],
-					"Truffelmayonaise": [
-						{
-							"IMG": "'./img/truffelmayonaise.jpg'"
-						}
-					]
+					"IMG": "'./img/bijus-23.jpg'",
+					"OPTIONS": []
 				}
 			],
-			"Salade gerookte zalm": [
+			"Chaudfontaine blauw": [
 				{
-					"IMG": "'./img/salade gerookte zalm.jpg'",
-					"Mosterd-dille dressing": [
-						{
-							"IMG": "'./img/mosterd-dille dressing.jpg'"
-						}
-					],
-					"Remoulade": [
-						{
-							"IMG": "'./img/remoulade.jpg'"
-						}
-					]
-				}
-			],
-			"Pastasalade met ham": [
-				{
-					"IMG": "'./img/pastasalade met ham.jpg'"
-				}
-			]
-		}
-	],
-	"Maaltijdsalades": [
-		{
-			"IMG": "'./img/maaltijdsalades.jpg'",
-			"Huisgemaakte tonijnsalade": [
-				{
-					"IMG": "'./img/huisgemaakte tonijnsalade.jpg'"
-				}
-			],
-			"Salade mozzarella en tomaat": [
-				{
-					"IMG": "'./img/salade mozzarella en tomaat.jpg'"
-				}
-			],
-			"Lauwwarme kipsalade": [
-				{
-					"IMG": "'./img/lauwwarme kipsalade.jpg'"
-				}
-			],
-			"Gerookte zalm salade": [
-				{
-					"IMG": "'./img/gerookte zalm salade.jpg'"
-				}
-			]
-		}
-	],
-	"Lunchboxen": [
-		{
-			"IMG": "'./img/lunchboxen.jpg'",
-			"Lunchbox van alles wat": [
-				{
-					"IMG": "'./img/lunchbox van alles wat.jpg'"
-				}
-			]
-		}
-	],
-	"Zoet": [
-		{
-			"IMG": "'./img/zoet.jpg'",
-			"Wafel": [
-				{
-					"IMG": "'./img/wafel.jpg'"
-				}
-			],
-			"Rocky road brownie": [
-				{
-					"IMG": "'./img/rocky road brownie.jpg'"
-				}
-			],
-			"Buffin banana toffee": [
-				{
-					"IMG": "'./img/buffin banana toffee.jpg'"
-				}
-			],
-			"Buffin blueberry": [
-				{
-					"IMG": "'./img/buffin blueberry.jpg'"
-				}
-			],
-			"Buffin chocolate": [
-				{
-					"IMG": "'./img/buffin chocolate.jpg'"
-				}
-			],
-			"Buffin double chocolate": [
-				{
-					"IMG": "'./img/buffin double chocolate.jpg'"
-				}
-			]
-		}
-	],
-	"Wraps": [
-		{
-			"IMG": "'./img/wraps.jpg'",
-			"Wrap gerookte zalm": [
-				{
-					"IMG": "'./img/wrap gerookte zalm.jpg'"
-				}
-			],
-			"Wrap kipfilet": [
-				{
-					"IMG": "'./img/wrap kipfilet.jpg'"
-				}
-			],
-			"Wrap mozzarella": [
-				{
-					"IMG": "'./img/wrap mozzarella.jpg'"
-				}
-			],
-			"Wrap kipkrokant": [
-				{
-					"IMG": "'./img/wrap kipkrokant.jpg'"
-				}
-			]
-		}
-	],
-	"Voor de kids": [
-		{
-			"IMG": "'./img/voor de kids.jpg'",
-			"Kindermenu": [
-				{
-					"IMG": "'./img/kindermenu.jpg'",
-					"Kipkrokant": [
-						{
-							"IMG": "'./img/kipkrokant.jpg'"
-						}
-					],
-					"Grillworst": [
-						{
-							"IMG": "'./img/grillworst.jpg'"
-						}
-					],
-					"Limburger": [
-						{
-							"IMG": "'./img/limburger.jpg'"
-						}
-					]
-				}
-			],
-			"Tostini ham-kaas": [
-				{
-					"IMG": "'./img/tostini ham-kaas.jpg'"
-				}
-			],
-			"Tostini Hawaï": [
-				{
-					"IMG": "'./img/tostini hawaï.jpg'"
-				}
-			]
-		}
-	],
-	"IJskoffie's": [
-		{
-			"IMG": "'./img/ijskoffies.jpg'",
-			"IJskoffie classic": [
-				{
-					"IMG": "'./img/ijskoffie classic.jpg'"
-				}
-			],
-			"IJskoffie karamel": [
-				{
-					"IMG": "'./img/ijskoffie karamel.jpg'"
-				}
-			],
-			"IJskoffie chocolate cookie": [
-				{
-					"IMG": "'./img/ijskoffie chocolate cookie.jpg'"
-				}
-			],
-			"IJskoffie van de maand": [
-				{
-					"IMG": "'./img/ijskoffie van de maand.jpg'"
-				}
-			]
-		}
-	],
-	"Smoothies": [
-		{
-			"IMG": "'./img/smoothies.jpg'",
-			"Yoghurt aardbei smoothie": [
-				{
-					"IMG": "'./img/yoghurt aardbei smoothie.jpg'"
-				}
-			],
-			"Yoghurt bosvruchten smoothie": [
-				{
-					"IMG": "'./img/yoghurt bosvruchten smoothie.jpg'"
-				}
-			],
-			"Xtra energy": [
-				{
-					"IMG": "'./img/xtra energy.jpg'"
-				}
-			],
-			"Tropical delight": [
-				{
-					"IMG": "'./img/tropical delight.jpg'"
-				}
-			],
-			"Green machine": [
-				{
-					"IMG": "'./img/green machine.jpg'"
-				}
-			]
-		}
-	],
-	"Koude dranken": [
-		{
-			"IMG": "'./img/koude dranken.jpg'",
-			"Coca-Cola 500ml": [
-				{
-					"IMG": "'./img/coca-cola 500ml.jpg'"
-				}
-			],
-			"Coca-Cola zero sugar 500ml": [
-				{
-					"IMG": "'./img/coca-cola zero sugar 500ml.jpg'"
-				}
-			],
-			"Coca-Cola zero sugar cherry 500ml": [
-				{
-					"IMG": "'./img/coca-cola zero sugar cherry 500ml.jpg'"
-				}
-			],
-			"Fanta orange 500ml": [
-				{
-					"IMG": "'./img/fanta orange 500ml.jpg'"
-				}
-			],
-			"Fanta cassis 500ml": [
-				{
-					"IMG": "'./img/fanta cassis 500ml.jpg'"
-				}
-			],
-			"Chaudfontaine blauw 500ml": [
-				{
-					"IMG": "'./img/chaudfontaine blauw 500ml.jpg'"
-				}
-			],
-			"Chaudfontaine rood 500ml": [
-				{
-					"IMG": "'./img/chaudfontaine rood 500ml.jpg'"
-				}
-			],
-			"Fuze Tea sparkling lemon 400ml": [
-				{
-					"IMG": "'./img/fuze tea sparkling lemon 400ml.jpg'"
-				}
-			],
-			"Fuze Tea green tea 400ml": [
-				{
-					"IMG": "'./img/fuze tea green tea 400ml.jpg'"
-				}
-			],
-			"Fuze Tea black tea peach hibiscus 400ml": [
-				{
-					"IMG": "'./img/fuze tea black tea peach hibiscus 400ml.jpg'"
-				}
-			],
-			"Melk": [
-				{
-					"IMG": "'./img/melk.jpg'"
-				}
-			],
-			"Fristi 300ml": [
-				{
-					"IMG": "'./img/fristi 300ml.jpg'"
-				}
-			],
-			"Chocomel 300ml": [
-				{
-					"IMG": "'./img/chocomel 300ml.jpg'"
-				}
-			],
-			"Capri-Sun orange 200ml": [
-				{
-					"IMG": "'./img/capri-sun orange 200ml.jpg'"
-				}
-			],
-			"Verse jus d' orange klein": [
-				{
-					"IMG": "'./img/verse jus d orange klein.jpg'"
-				}
-			],
-			"Verse jus d' orange groot": [
-				{
-					"IMG": "'./img/verse jus d orange groot.jpg'"
-				}
-			],
-			"Red Bull Energy Drink 250ml": [
-				{
-					"IMG": "'./img/red bull energy drink 250ml.jpg'"
-				}
-			],
-			"Red Bull Energy Drink Zero 250ml": [
-				{
-					"IMG": "'./img/red bull energy drink zero 250ml.jpg'"
-				}
-			],
-			"Monster Energy 500ml": [
-				{
-					"IMG": "'./img/monster energy 500ml.jpg'"
-				}
-			],
-			"Monster Energy Ultra White 500ml": [
-				{
-					"IMG": "'./img/monster energy ultra white 500ml.jpg'"
-				}
-			]
-		}
-	],
-	"Bufkes saus": [
-		{
-			"IMG": "'./img/bufkes saus.jpg'",
-			"Partysaus 400 ml": [
-				{
-					"IMG": "'./img/partysaus 400 ml.jpg'"
-				}
-			],
-			"Mosterdspread 400 ml": [
-				{
-					"IMG": "'./img/mosterdspread 400 ml.jpg'"
-				}
-			],
-			"Sweet chili mayo 400 ml": [
-				{
-					"IMG": "'./img/sweet chili mayo 400 ml.jpg'"
+					"IMG": "'./img/bijus-30.jpg'",
+					"OPTIONS": []
 				}
 			]
 		}

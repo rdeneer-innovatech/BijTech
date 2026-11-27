@@ -1,10 +1,3 @@
-// Prompt: draw payment QR codes without adding a dependency.
-// Reason: the app has no runtime dependencies, and a hosted QR service would send
-// every customer's IBAN and amount to a third party. This generates the symbol
-// locally: byte mode, error-correction level M (the level OrderManager used), the
-// smallest version that fits, returned as an SVG fragment.
-// Implements ISO/IEC 18004 model 2. Version 1-10, which covers any EPC payload.
-
 // --- GF(256) arithmetic for Reed-Solomon, primitive polynomial 0x11D ---
 const EXP = new Uint8Array(512);
 const LOG = new Uint8Array(256);
@@ -358,10 +351,6 @@ const penalty = modules => {
   return score;
 };
 
-// Prompt: pick the version by measuring, not by a table of capacities.
-// Reason: a hand-copied capacity table is easy to get subtly wrong, and getting it
-// wrong produces a symbol that encodes the data but cannot be read. Trying each
-// version and keeping the first whose bit stream fits is self-checking.
 const chooseVersion = byteLength => {
   for (let version = 1; version <= 10; version += 1) {
     const spec = VERSIONS[version];
@@ -396,9 +385,6 @@ const makeMatrix = text => {
   return best.modules;
 };
 
-// Prompt: return SVG rather than a base64 PNG.
-// Reason: SVG needs no image encoding, stays sharp when the operator prints or
-// zooms the page, and keeps the generated HTML small. The caller embeds it.
 const svg = (text, { scale = 4, margin = 4 } = {}) => {
   const modules = makeMatrix(text);
   const size = modules.length;

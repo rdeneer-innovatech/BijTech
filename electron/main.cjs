@@ -115,7 +115,12 @@ ipcMain.handle('order', async event => {
   if (orderWindow && !orderWindow.isDestroyed()) { orderWindow.focus(); return; }
   const settings = readSettings();
   if (!settings.menuUrl) throw new Error('Scan a menu first so Techkes knows which restaurant to open.');
-  const repository = process.env.GITHUB_REPOSITORY || 'rdeneer-innovatech/Techkes';
+  // Prompt: use Bij Us for ordering. Reason: settings from a previous Thuisbezorgd scan must not open the old site.
+  let savedUrl;
+  try { savedUrl = new URL(settings.menuUrl); } catch { throw new Error('Scan the Bij Us menu before ordering.'); }
+  if (savedUrl.protocol !== 'https:' || !['bijus.nl', 'www.bijus.nl'].includes(savedUrl.hostname) || savedUrl.pathname !== '/' || savedUrl.port || savedUrl.username || savedUrl.password) throw new Error('Scan the Bij Us menu before ordering.');
+  // Prompt: use the BijTech repository. Reason: fetch the new project's customer orders.
+  const repository = process.env.GITHUB_REPOSITORY || 'rdeneer-innovatech/BijTech';
   const orders = await fetchOpenIssues(repository, process.env.GITHUB_TOKEN);
   if (!orders.length) throw new Error(`No open orders were found in ${repository}.`);
   // Prompt: read the legacy OrderAccount.txt configuration.
@@ -134,7 +139,9 @@ ipcMain.handle('order', async event => {
       contextIsolation: true, nodeIntegration: false, sandbox: true } });
   orderWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   orderWindow.webContents.on('will-navigate', (navigation, destination) => {
-    if (!new URL(destination).hostname.endsWith('thuisbezorgd.nl')) navigation.preventDefault();
+    // Prompt: order from Bij Us. Reason: restrict the order browser to the new restaurant's HTTPS origin.
+    const target = new URL(destination);
+    if (target.protocol !== 'https:' || !['bijus.nl', 'www.bijus.nl'].includes(target.hostname)) navigation.preventDefault();
   });
   orderWindow.setMenuBarVisibility(false);
   orderWindow.webContents.once('did-finish-load', async () => {
@@ -143,9 +150,15 @@ ipcMain.handle('order', async event => {
     // stable URL parts before injecting the cart automation.
     const expectedUrl = new URL(settings.menuUrl);
     const loadedUrl = new URL(orderWindow?.webContents.getURL() || 'about:blank');
-    if (!orderWindow || orderWindow.isDestroyed() ||
-        loadedUrl.origin !== expectedUrl.origin || loadedUrl.pathname !== expectedUrl.pathname) return;
-    const runner = fs.readFileSync(path.join(__dirname, 'order-runner.js'), 'utf8');
+    // Prompt: also do the automatic order and price calculation.
+    // Reason: Bij Us may redirect its bare domain to www before the automation starts.
+    if (!orderWindow || orderWindow.isDestroyed() || loadedUrl.protocol !== 'https:' ||
+        !['bijus.nl', 'www.bijus.nl'].includes(loadedUrl.hostname) || loadedUrl.port ||
+        loadedUrl.pathname !== expectedUrl.pathname) return;
+    // Prompt: also do the automatic order and price calculation.
+    // Reason: load the Bij Us cart automation and its shared server-price calculations.
+    const runner = fs.readFileSync(path.join(__dirname, 'bijus-cart-utils.cjs'), 'utf8') + '\n' +
+      fs.readFileSync(path.join(__dirname, 'bijus-order-runner.js'), 'utf8');
     try {
       // Prompt: use OrderManager-compatible delivery price calculation.
       // Reason: pass the fixed delivery fee to the cart price-difference logic.
@@ -161,7 +174,9 @@ ipcMain.handle('order', async event => {
     }
   });
   await orderWindow.loadURL(settings.menuUrl);
-  return `Loaded ${orders.length} customer orders from ${repository}. The browser is adding them to the cart.`;
+  // Prompt: also do the automatic order and price calculation.
+  // Reason: communicate that the Bij Us cart is being populated automatically.
+  return `Loaded ${orders.length} customer orders from ${repository}. Adding them to the Bij Us cart.`;
 });
 
 // Prompt: show every cart automation result in the launcher.
@@ -187,12 +202,13 @@ ipcMain.handle('scan', async (event, input) => {
     throw new Error('Close the order window before updating the menu.');
   }
   const url = new URL(input.url);
+  // Prompt: scan Bij Us. Reason: its menu is on its homepage and has a different format.
   if (url.protocol !== 'https:' ||
-      !['thuisbezorgd.nl', 'www.thuisbezorgd.nl'].includes(url.hostname) ||
-      !url.pathname.startsWith('/menu/') || url.username || url.password) {
-    throw new Error('Enter an https://www.thuisbezorgd.nl/menu/... URL.');
+      !['bijus.nl', 'www.bijus.nl'].includes(url.hostname) ||
+      url.pathname !== '/' || url.username || url.password || url.port) {
+    throw new Error('Enter https://www.bijus.nl/.');
   }
-  const args = ['-u', path.join(root, 'scrape_thuisbezorgd.py'), url.href, '--out', root];
+  const args = ['-u', path.join(root, 'scrape_bijus.py'), url.href, '--out', root];
   if (!input.images) args.push('--no-images');
   return new Promise((resolve, reject) => {
     scan = spawn(process.platform === 'win32' ? 'py' : 'python3', args,
