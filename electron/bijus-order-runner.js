@@ -99,8 +99,14 @@
     if (!window.vreterijCart || !window.translation) throw new Error('The Bij Us cart did not load.');
     const translations = await (await request('/cart/translation', {})).json();
     window.translation.init(translations);
+    // Prompt: click Bestellen automatically and fill the checkout from OrderAccount.txt.
+    // Reason: Bij Us attaches the checkout button handlers after every cart redraw.
+    if (!window.designCheckOut?.initUpsellHandlers || !window.designCheckOut?.activateStickyCheckout) {
+      throw new Error('The Bij Us checkout controls did not load.');
+    }
     window.vreterijCart.init({ ...cart, cartElement: '#winkelwagen', mobileCartElement: '#mobiele-winkelwagen',
-      mobileCartBarElement: '#balk-mobiel .open-vreterij-cart' });
+      mobileCartBarElement: '#balk-mobiel .open-vreterij-cart',
+      performAfterDraw: [window.designCheckOut.activateStickyCheckout, window.designCheckOut.initUpsellHandlers] });
     report('ready', `Delivery cart ready for postcode ${postcode}, ${today}.`);
     for (const { customer, item } of allItems) {
       try {
@@ -127,7 +133,9 @@
         }
         const price = after.amount - before.amount;
         if (price < 0) throw new Error('The cart returned an unexpected negative item price.');
-        priced.push({ customer, cents: price });
+        // Prompt: create a mailto, ask to copy the HTML report, and open it in the default browser.
+        // Reason: retain the confirmed item description with its server price for the report.
+        priced.push({ customer, item, cents: price });
         report('added', `${customer}: ${item} — ${euro(price)}`);
       } catch (error) {
         failures += 1;
@@ -139,14 +147,35 @@
     }
     if (cart && priced.length) {
       const delivery = cents(cart.deliveryCosts);
-      for (const total of allocateDelivery(priced, cart.deliveryCosts)) {
+      // Prompt: create a mailto, ask to copy the HTML report, and open it in the default browser.
+      // Reason: share the same calculated totals with the separate report.
+      const totals = allocateDelivery(priced, cart.deliveryCosts);
+      for (const total of totals) {
         report('total', `${total.customer}: ${euro(total.itemCents)} items + ${euro(total.deliveryCents)} delivery = ${euro(total.totalCents)}${failures ? ' (partial order)' : ''}.`);
       }
       report('cart', `Restaurant cart total: ${euro(cents(cart.total))}; delivery: ${euro(delivery)}. Check the cart for discounts and other shared fees.`);
       if (account) report('account', `Payment method: ${account.paymentMethod}; transfer to ${account.accountHolder}, ${account.iban}.`);
-      if (remark) report('remark', 'Enter the configured order remark manually at checkout.');
+      // Prompt: create a mailto, ask to copy the HTML report, and open it in the default browser.
+      // Reason: prepare the independent report even when only part of the order was confirmed.
+      await window.techkesOrder.report({ lines: priced, totals, cartTotal: cents(cart.total), delivery,
+        partial: Boolean(failures) }).catch(error => report('failed', `Could not create order report: ${error.message}`));
     }
-    report('done', failures ? 'Stopped on an unconfirmed item. Review the cart and complete the remaining orders manually.' : 'Items added. Review the cart and complete checkout yourself.');
+    // Prompt: click Bestellen automatically and fill the checkout from OrderAccount.txt.
+    // Reason: proceed only after every requested item was confirmed and the site enables checkout.
+    if (!failures) {
+      // Prompt: click Bestellen automatically and fill the checkout from OrderAccount.txt.
+      // Reason: the site's asynchronous cookie check redraws and temporarily disables the button.
+      for (let attempt = 0; window.vreterijCart.isCheckingCookies && attempt < 50; attempt++) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
+      const checkout = document.querySelector('#order-cart');
+      if (!checkout || checkout.disabled) {
+        report('failed', 'Checkout is unavailable or the minimum order amount has not been reached. Review the cart.');
+      } else {
+        report('done', 'Items added. Opening checkout; review all details before submitting.');
+        checkout.click();
+      }
+    } else report('done', 'Stopped on an unconfirmed item. Review the cart and complete the remaining orders manually.');
   } catch (error) {
     report('failed', `Automatic order stopped: ${error.message}`);
   }

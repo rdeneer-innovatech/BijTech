@@ -24,6 +24,25 @@ const vm = require('node:vm');
 const { formatIssueBody } = require('./order-format.js');
 const { ordersFromIssues } = require('./electron/orders.cjs');
 const runner = fs.readFileSync(require('node:path').join(__dirname, 'electron/bijus-order-runner.js'), 'utf8');
+// Prompt: also auto click the cookie reject.
+// Reason: test both an already visible banner and one displayed asynchronously.
+const cookieRunner = fs.readFileSync(require('node:path').join(__dirname, 'electron/bijus-cookie-reject.js'), 'utf8');
+for (const initiallyVisible of [true, false]) {
+  let visible = initiallyVisible;
+  let clicks = 0;
+  let onChange;
+  let disconnected = false;
+  const button = { click: () => { clicks++; } };
+  const banner = { querySelector: selector => selector === '#btnDeny' ? button : null };
+  const context = { document: { querySelector: () => banner },
+    window: { getComputedStyle: () => ({ display: visible ? 'block' : 'none' }) },
+    MutationObserver: class { constructor(callback) { onChange = callback; } observe() {} disconnect() { disconnected = true; } },
+    setTimeout: () => 1, clearTimeout() {} };
+  vm.runInNewContext(cookieRunner, context);
+  if (!initiallyVisible) { assert.equal(clicks, 0); visible = true; onChange(); }
+  assert.equal(clicks, 1);
+  assert.equal(disconnected, true);
+}
 async function runAutomation(items) {
   const logs = [];
   const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -38,7 +57,12 @@ async function runAutomation(items) {
   };
   class FakeParser { parseFromString(text) { return text === 'delivery' ? deliveryDocument : productDocument; } }
   const element = () => ({ style: {}, append() {}, textContent: '' });
-  const document = { createElement: element, body: { append() {} }, querySelectorAll: () => [dish] };
+  // Prompt: click Bestellen automatically and enter address and order details from OrderAccount.txt.
+  // Reason: verify checkout is clicked only after the cart is complete.
+  let checkoutClicks = 0;
+  const checkout = { disabled: false, click: () => { checkoutClicks++; } };
+  const document = { createElement: element, body: { append() {} }, querySelectorAll: () => [dish],
+    querySelector: selector => selector === '#order-cart' ? checkout : null };
   const siteCart = { init() {}, applyPricedCart() {} };
   let posted = 0;
   const postedProducts = [];
@@ -59,10 +83,13 @@ async function runAutomation(items) {
   };
   const context = { document, DOMParser: FakeParser, fetch, URLSearchParams, Intl, Date, console,
     window: { bijusCartUtils: { cents, lineSnapshot, allocateDelivery }, vreterijCart: siteCart,
-      translation: { init() {} }, techkesOrder: { progress: update => logs.push(update) },
+      designCheckOut: { activateStickyCheckout() {}, initUpsellHandlers() {} },
+      // Prompt: create a mailto, ask to copy the HTML report, and open it in the default browser.
+      // Reason: simulate the independent report while exercising the cart runner.
+      translation: { init() {} }, techkesOrder: { progress: update => logs.push(update), report: async () => {} },
       techkesOrderData: { orders: items, address: '6222 AB', account: null } } };
   await vm.runInNewContext(runner, context);
-  return { posted, postedProducts, logs };
+  return { posted, postedProducts, logs, checkoutClicks };
 }
 
 (async () => {
@@ -73,10 +100,32 @@ async function runAutomation(items) {
     { title: 'b', body: 'Warme broodjes\\Lunch\\Wit' }
   ]));
   assert.equal(success.posted, 2);
+  // Prompt: click Bestellen automatically and enter address and order details from OrderAccount.txt.
+  // Reason: an unconfirmed or partial order must never advance automatically.
+  assert.equal(success.checkoutClicks, 1);
   assert(success.postedProducts.every(product => product.opties[0].naam === 'Wit'));
   assert(success.logs.some(line => line.detail.includes('a: EUR 5.15 items + EUR 0.50 delivery = EUR 5.65')));
   assert(success.logs.some(line => line.detail.includes('b: EUR 5.15 items + EUR 0.50 delivery = EUR 5.65')));
   const failure = await runAutomation([{ customer: 'a', items: ['Warme broodjes\\Lunch\\Onbekend'] }]);
   assert.equal(failure.posted, 0);
+  assert.equal(failure.checkoutClicks, 0);
   assert(failure.logs.some(line => line.type === 'failed'));
+
+  // Prompt: click Bestellen automatically and enter address and order details from OrderAccount.txt.
+  // Reason: verify known checkout fields are populated without submitting the form.
+  const fields = Object.fromEntries(['firstname', 'lastname', 'street', 'streetnumber', 'postalcode-letters',
+    'city', 'phone-alt', 'customer-email-alt', 'remark'].map(id => [id, { value: '', dispatchEvent() {} }]));
+  const payment = { options: [{ value: '' }, { value: 'iDeal' }], dispatchEvent() {} };
+  const form = { querySelector: selector => selector === '#payment-method-select' ? payment : fields[selector.slice(1)] };
+  const checkoutRunner = fs.readFileSync(require('node:path').join(__dirname, 'electron/bijus-checkout-runner.js'), 'utf8');
+  vm.runInNewContext(checkoutRunner, { Event: class {}, document: { querySelector: () => form },
+    window: { techkesOrder: { progress() {} }, techkesCheckoutAccount: { firstName: 'Jan', lastName: 'Test',
+      address: 'Keizersgracht 123, 1015 CJ Amsterdam', phone: '0612345678', email: 'jan@example.com',
+      remark: 'Bij de balie', paymentMethod: 'iDEAL' } } });
+  assert.equal(fields.street.value, 'Keizersgracht');
+  assert.equal(fields.streetnumber.value, '123');
+  assert.equal(fields['postalcode-letters'].value, 'CJ');
+  assert.equal(fields.city.value, 'Amsterdam');
+  assert.equal(fields.remark.value, 'Bij de balie');
+  assert.equal(payment.value, 'iDeal');
 })().catch(error => { console.error(error); process.exitCode = 1; });

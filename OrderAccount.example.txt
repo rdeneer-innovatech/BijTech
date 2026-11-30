@@ -3,3 +3,7 @@ Account holder name
 iDEAL
 Adres: Keizersgracht 123, 1015 CJ Amsterdam
 Opmerking: Graag bij de balie afgeven
+Voornaam: Jan
+Achternaam: Voorbeeld
+Telefoon: 0612345678
+Email: jan@example.com

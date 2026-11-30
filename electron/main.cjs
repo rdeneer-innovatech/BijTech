@@ -1,9 +1,17 @@
 // Prompt: create an Electron app with Scrape/Scan, Order, Close.
 // Reason: run the existing scraper and order page from a desktop launcher.
-const { app, BrowserWindow, ipcMain, session } = require('electron');
+// Prompt: create a mailto, ask to copy the HTML report, and open it in the default browser.
+// Reason: use the operating system's browser and clipboard for the separate report.
+// Prompt: the report is missing QR codes and copying to the clipboard failed with ClipboardItem.
+// Reason: Electron 44 requires ClipboardItem entries and an awaited clipboard write.
+const { app, BrowserWindow, ipcMain, session, shell, dialog, clipboard, ClipboardItem } = require('electron');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+// Prompt: create a mailto, ask to copy the HTML report, and open it in the default browser.
+// Reason: keep generated reports in a temporary directory rather than the project.
+const os = require('node:os');
+const { createReport } = require('./order-report.cjs');
 const { pathToFileURL } = require('node:url');
 const { fetchOpenIssues } = require('./orders.cjs');
 const { loadOrderAccount } = require('./order-account.cjs');
@@ -15,6 +23,9 @@ const launcherURL = pathToFileURL(path.join(__dirname, 'launcher.html')).href;
 let launcher;
 let orderWindow;
 let scan;
+// Prompt: create a mailto, ask to copy the HTML report, and open it in the default browser.
+// Reason: use locally loaded payment details instead of trusting the restaurant page for them.
+let orderReportAccount;
 // Prompt: size the launcher for both the compact row and the open scan form.
 // Reason: the scan panel needs enough height that Start scan clears the status bar.
 const LAUNCHER_SHORT = 300;
@@ -116,13 +127,16 @@ ipcMain.handle('order', async event => {
   authorize(event);
   if (scan) throw new Error('Wait for the scan to finish before ordering.');
   if (orderWindow && !orderWindow.isDestroyed()) { orderWindow.focus(); return; }
-  const settings = readSettings();
-  if (!settings.menuUrl) throw new Error('Scan a menu first so Techkes knows which restaurant to open.');
+  // Prompt: remove the requirement for the scan and use a default URL when no scan has been made.
+  // Reason: ordering can open Bij Us directly without first saving a scanned menu.
+  const menuUrl = readSettings().menuUrl || 'https://www.bijus.nl/';
   // Prompt: remove the dependency and all legacy restaurant naming.
   // Reason: only open a saved menu when it points to Bij Us.
   let savedUrl;
-  try { savedUrl = new URL(settings.menuUrl); } catch { throw new Error('Scan the Bij Us menu before ordering.'); }
-  if (savedUrl.protocol !== 'https:' || !['bijus.nl', 'www.bijus.nl'].includes(savedUrl.hostname) || savedUrl.pathname !== '/' || savedUrl.port || savedUrl.username || savedUrl.password) throw new Error('Scan the Bij Us menu before ordering.');
+  // Prompt: remove the requirement for the scan and use a default URL when no scan has been made.
+  // Reason: validate both the saved and default URL without telling users that scanning is mandatory.
+  try { savedUrl = new URL(menuUrl); } catch { throw new Error('The saved restaurant URL is invalid.'); }
+  if (savedUrl.protocol !== 'https:' || !['bijus.nl', 'www.bijus.nl'].includes(savedUrl.hostname) || savedUrl.pathname !== '/' || savedUrl.port || savedUrl.username || savedUrl.password) throw new Error('The saved restaurant URL must be the Bij Us homepage.');
   // Prompt: use the BijTech repository. Reason: fetch the new project's customer orders.
   const repository = process.env.GITHUB_REPOSITORY || 'rdeneer-innovatech/BijTech';
   const orders = await fetchOpenIssues(repository, process.env.GITHUB_TOKEN);
@@ -130,6 +144,9 @@ ipcMain.handle('order', async event => {
   // Prompt: read the legacy OrderAccount.txt configuration.
   // Reason: carry the configured payment method and IBAN into the final order report.
   const account = loadOrderAccount(path.join(root, 'OrderAccount.txt'));
+  // Prompt: create a mailto, ask to copy the HTML report, and open it in the default browser.
+  // Reason: associate the report with this order's locally configured account.
+  orderReportAccount = account;
   // Prompt: clear the previous order's cart before opening the browser.
   // Reason: the restaurant keeps the basket in browser storage, so without this
   // the new order starts on top of the old one and every price is wrong.
@@ -148,10 +165,38 @@ ipcMain.handle('order', async event => {
     if (target.protocol !== 'https:' || !['bijus.nl', 'www.bijus.nl'].includes(target.hostname)) navigation.preventDefault();
   });
   orderWindow.setMenuBarVisibility(false);
+  // Prompt: also auto click the cookie reject.
+  // Reason: each clean order session should decline optional cookies on Bij Us pages.
+  orderWindow.webContents.on('did-finish-load', async () => {
+    const current = new URL(orderWindow?.webContents.getURL() || 'about:blank');
+    if (current.protocol !== 'https:' || !['bijus.nl', 'www.bijus.nl'].includes(current.hostname) || current.port) return;
+    try {
+      const rejectCookies = fs.readFileSync(path.join(__dirname, 'bijus-cookie-reject.js'), 'utf8');
+      await orderWindow.webContents.executeJavaScript(rejectCookies);
+    } catch (error) {
+      launcher?.webContents.send('order-log', `Could not reject optional cookies: ${error.message}`);
+    }
+  });
+  // Prompt: click Bestellen automatically and enter address and order details from OrderAccount.txt.
+  // Reason: the checkout loads as a separate page, so populate it only on the verified Bij Us checkout URL.
+  orderWindow.webContents.on('did-finish-load', async () => {
+    const current = new URL(orderWindow?.webContents.getURL() || 'about:blank');
+    if (current.protocol !== 'https:' || !['bijus.nl', 'www.bijus.nl'].includes(current.hostname) ||
+        current.port || current.pathname !== '/bestellen') return;
+    try {
+      const checkoutRunner = fs.readFileSync(path.join(__dirname, 'bijus-checkout-runner.js'), 'utf8');
+      await orderWindow.webContents.executeJavaScript(
+        `window.techkesCheckoutAccount = ${JSON.stringify(account || {})};\n${checkoutRunner}`, true);
+    } catch (error) {
+      launcher?.webContents.send('order-log', `Could not fill checkout: ${error.message}`);
+    }
+  });
   orderWindow.webContents.once('did-finish-load', async () => {
     // Prompt: remove the dependency and all legacy restaurant naming.
     // Reason: compare the loaded Bij Us URL before injecting the cart automation.
-    const expectedUrl = new URL(settings.menuUrl);
+    // Prompt: remove the requirement for the scan and use a default URL when no scan has been made.
+    // Reason: check the URL actually selected for this order, including the default.
+    const expectedUrl = savedUrl;
     const loadedUrl = new URL(orderWindow?.webContents.getURL() || 'about:blank');
     // Prompt: also do the automatic order and price calculation.
     // Reason: Bij Us may redirect its bare domain to www before the automation starts.
@@ -178,7 +223,9 @@ ipcMain.handle('order', async event => {
       launcher?.webContents.send('order-log', `Could not start order navigation: ${error.message}`);
     }
   });
-  await orderWindow.loadURL(settings.menuUrl);
+  // Prompt: remove the requirement for the scan and use a default URL when no scan has been made.
+  // Reason: open the validated saved or default Bij Us URL.
+  await orderWindow.loadURL(savedUrl.href);
   // Prompt: also do the automatic order and price calculation.
   // Reason: communicate that the Bij Us cart is being populated automatically.
   return `Loaded ${orders.length} customer orders from ${repository}. Adding them to the Bij Us cart.`;
@@ -189,6 +236,32 @@ ipcMain.handle('order', async event => {
 ipcMain.on('order-progress', (event, update) => {
   if (event.sender !== orderWindow?.webContents || !update || typeof update.detail !== 'string') return;
   launcher?.webContents.send('order-log', update.detail);
+});
+
+// Prompt: create a mailto, ask to copy the HTML report, and open it in the default browser.
+// Reason: the report belongs outside the restaurant checkout and copying must be user-approved.
+ipcMain.handle('order-report', async (event, data) => {
+  if (event.sender !== orderWindow?.webContents || event.senderFrame !== orderWindow.webContents.mainFrame) {
+    throw new Error('Unknown report sender.');
+  }
+  const current = new URL(event.senderFrame.url);
+  if (current.protocol !== 'https:' || !['bijus.nl', 'www.bijus.nl'].includes(current.hostname) ||
+      current.port || current.pathname !== '/') throw new Error('Invalid report origin.');
+  const report = createReport({ ...data, account: orderReportAccount });
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'bijtech-report-'));
+  const reportPath = path.join(directory, 'order-report.html');
+  fs.writeFileSync(reportPath, report.html, { encoding: 'utf8', mode: 0o600 });
+  const openError = await shell.openPath(reportPath);
+  if (openError) throw new Error(`Could not open the report: ${openError}`);
+  const choice = await dialog.showMessageBox({ type: 'question', buttons: ['Copy report', 'Not now'],
+    defaultId: 0, cancelId: 1, title: 'Order report',
+    message: 'Copy the HTML order report to the clipboard?',
+    detail: 'The report is open in your browser. Use its email link and paste the report into the message.' });
+  // Prompt: the report is missing QR codes and copying to the clipboard failed with ClipboardItem.
+  // Reason: write both formats atomically and await errors so the caller can report them.
+  if (choice.response === 0) await clipboard.write([new ClipboardItem({
+    'text/html': report.clipboardHtml, 'text/plain': report.text
+  })]);
 });
 
 // Prompt: resize the launcher to fit the scan form when it opens.

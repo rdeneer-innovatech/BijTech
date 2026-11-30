@@ -14,14 +14,23 @@ function loadOrderAccount(filePath)
   if (lines.length < 2) throw new Error('OrderAccount.txt needs an IBAN and account-holder name.');
   const iban = lines[0].replace(/\s/g, '').toUpperCase();
   if (!/^[A-Z]{2}[0-9A-Z]{13,32}$/.test(iban)) throw new Error('OrderAccount.txt contains an invalid IBAN.');
+  // Prompt: enter the address and order details from OrderAccount.txt at checkout.
+  // Reason: checkout requires contact details separate from the payment account holder.
   return { iban, accountHolder: lines[1], paymentMethod: lines[2] || 'iDEAL',
     address: labelled(lines, 'adres') || labelled(lines, 'address'),
-    remark: labelled(lines, 'opmerking') };
+    remark: labelled(lines, 'opmerking'),
+    ...(labelled(lines, 'voornaam') ? { firstName: labelled(lines, 'voornaam') } : {}),
+    ...(labelled(lines, 'achternaam') ? { lastName: labelled(lines, 'achternaam') } : {}),
+    ...(labelled(lines, 'telefoon') ? { phone: labelled(lines, 'telefoon') } : {}),
+    ...(labelled(lines, 'email') ? { email: labelled(lines, 'email') } : {}),
+    ...(labelled(lines, 'bedrijf') ? { company: labelled(lines, 'bedrijf') } : {}) };
 }
 
 function sepaQrPayload(account, amount, reference = 'Lunch') 
 {
-  return ['BCD', '002', '1', 'SCT', '', account.accountHolder, account.iban, `EUR${Number(amount).toFixed(2)}`, '', reference.slice(0, 35)].join('\n');
+  // Prompt: the report is missing QR codes for payments.
+  // Reason: the payment description belongs in EPC's unstructured remittance field, after the structured reference field.
+  return ['BCD', '002', '1', 'SCT', '', account.accountHolder, account.iban, `EUR${Number(amount).toFixed(2)}`, '', '', reference.slice(0, 140)].join('\n');
 }
 
 module.exports = { loadOrderAccount, sepaQrPayload };
