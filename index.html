@@ -60,6 +60,27 @@
       grid-gap: 14px;
       margin-top: 18px;
     }
+    /* Prompt: move the back button to the right of the div.
+       Reason: keep the form actions on opposite sides of the options panel. */
+    .order-form-actions
+    {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    /* Prompt: use an icon for back.
+       Reason: size the back arrow consistently inside the options form button. */
+    .order-form-actions .back-icon
+    {
+      display: block;
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
     .grid-item
     {
       background-color: var(--card);
@@ -753,8 +774,16 @@
 					}
 					Form.append(Field);
 				}
-				const Add = document.createElement("button"); Add.type = "submit"; Add.textContent = "Add to order"; Form.append(Add);
-				const Back = document.createElement("button"); Back.type = "button"; Back.textContent = "Back"; Back.onclick = () => { PreviousClicked.pop(); const Previous = PreviousItems.pop(); if (Previous) ShowItems(Previous.value); }; Form.append(Back);
+				// Prompt: move the back button to the right of the div.
+				// Reason: group the actions so the Back button aligns with the form's right edge.
+				const Actions = document.createElement("div"); Actions.className = "order-form-actions";
+				const Add = document.createElement("button"); Add.type = "submit"; Add.textContent = "Add to order"; Actions.append(Add);
+				// Prompt: use an icon for back.
+				// Reason: match the existing back arrow while retaining an accessible button name.
+				const Back = document.createElement("button"); Back.type = "button"; Back.setAttribute("aria-label", "Back"); Back.title = "Back";
+				Back.innerHTML = '<svg class="back-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+				Back.onclick = () => { PreviousClicked.pop(); const Previous = PreviousItems.pop(); if (Previous) ShowItems(Previous.value); }; Actions.append(Back);
+				Form.append(Actions);
 				Form.onsubmit = event => { event.preventDefault(); for (const Control of Controls) if (Control.tagName === "SELECT" || Control.checked) PreviousClicked.push({ value: Control.value }); AddItemToSelection(); };
 				ItemList.append(Form);
 			}
