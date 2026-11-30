@@ -2,14 +2,12 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Launch Techkes Electron",
+      "name": "Launch BijTech Electron",
       "type": "node",
       "request": "launch",
       "cwd": "${workspaceFolder}",
-      "runtimeExecutable": "${workspaceFolder}/node_modules/electron/dist/electron.exe",
-      "args": [
-        "${workspaceFolder}"
-      ],
+      "program": "${workspaceFolder}/electron/start.cjs",
+      "autoAttachChildProcesses": true,
       "console": "integratedTerminal",
       "skipFiles": [
         "<node_internals>/**"
