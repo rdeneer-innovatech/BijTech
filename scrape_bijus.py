@@ -9,9 +9,28 @@ import sys
 import time
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
-from scrape_thuisbezorgd import emit, fail, fetch, download
+# Prompt: remove the dependency and all legacy restaurant naming.
+# Reason: the Bij Us scanner should use its own neutral network and progress helpers.
+from scan_utils import emit, fail, fetch, download
 
 BASE = 'https://www.bijus.nl/'
+
+# Prompt: generate images for missing tiles.
+# Reason: retain the generated croissant images across scans until Bij Us supplies product photos.
+GENERATED_IMAGES = {'67': 'generated-bijus-67.png', '68': 'generated-bijus-68.png'}
+
+# Prompt: missing images on the front page.
+# Reason: use distinctive category artwork when rebuilding the menu after a scan.
+CATEGORY_IMAGES = {
+    'Warme broodjes': 'category-warme-broodjes.png',
+    'Koude broodjes': 'category-koude-broodjes.png',
+    'Zoetigheden': 'category-zoetigheden.png',
+    'Frisdranken': 'category-frisdranken.png',
+}
+
+# Prompt: skip "Drankje erbij?" and "Iets zoets erbij?" from the scrape action.
+# Reason: drinks and sweets are available as separate menu items and should not appear as product extras.
+SKIPPED_CHOICE_GROUPS = {'drankje erbij?', 'iets zoets erbij?'}
 
 
 class Products(HTMLParser):
@@ -49,17 +68,31 @@ class Choices(HTMLParser):
         self.groups = []
         self.select = None
         self.checkbox_groups = {}
+        # Prompt: skip "Drankje erbij?" and "Iets zoets erbij?" from the scrape action.
+        # Reason: the source uses a label before each group, so track that label while parsing its choices.
+        self.label_div_depth = 0
+        self.label_parts = None
+        self.group_label = ''
+        self.skip_group = False
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         classes = a.get('class', '').split()
-        if tag == 'select' and 'vreterijSelectOptie' in classes:
+        # Prompt: skip "Drankje erbij?" and "Iets zoets erbij?" from the scrape action.
+        # Reason: skip complete named groups rather than matching individual item names.
+        if tag == 'div' and 'form-group-label' in classes:
+            self.label_div_depth = 1
+        elif tag == 'div' and self.label_div_depth:
+            self.label_div_depth += 1
+        elif tag == 'label' and self.label_div_depth:
+            self.label_parts = []
+        if tag == 'select' and 'vreterijSelectOptie' in classes and not self.skip_group:
             self.select = {'type': 'select', 'choices': []}
             self.groups.append(self.select)
         elif tag == 'option' and self.select is not None and a.get('data-naam'):
             self.select['choices'].append(a['data-naam'])
-        elif tag == 'input' and a.get('type') == 'checkbox' and 'vreterijOptie' in classes and a.get('data-naam'):
-            group = self.checkbox_groups.setdefault(a.get('data-group', ''),
+        elif tag == 'input' and a.get('type') == 'checkbox' and 'vreterijOptie' in classes and a.get('data-naam') and not self.skip_group:
+            group = self.checkbox_groups.setdefault((self.group_label, a.get('data-group', '')),
                 {'type': 'checkbox', 'choices': []})
             if group not in self.groups:
                 self.groups.append(group)
@@ -68,6 +101,20 @@ class Choices(HTMLParser):
     def handle_endtag(self, tag):
         if tag == 'select':
             self.select = None
+        # Prompt: skip "Drankje erbij?" and "Iets zoets erbij?" from the scrape action.
+        # Reason: restore normal parsing at each new group, including after an excluded group.
+        elif tag == 'label' and self.label_parts is not None:
+            self.group_label = ' '.join(''.join(self.label_parts).split())
+            self.skip_group = self.group_label.casefold() in SKIPPED_CHOICE_GROUPS
+            self.label_parts = None
+        elif tag == 'div' and self.label_div_depth:
+            self.label_div_depth -= 1
+
+    # Prompt: skip "Drankje erbij?" and "Iets zoets erbij?" from the scrape action.
+    # Reason: HTML labels may be split across text nodes or contain encoded spaces.
+    def handle_data(self, data):
+        if self.label_parts is not None:
+            self.label_parts.append(data)
 
 
 def build_menu(products):
@@ -77,10 +124,16 @@ def build_menu(products):
         name, category = product['name'], product['category']
         if not name or not category:
             raise ValueError('A product has no name or category')
-        category_node = menu.setdefault(category, [{'IMG': "'./img/bijus-logo.png'"}])[0]
+        # Prompt: missing images on the front page.
+        # Reason: category tiles need their own artwork instead of the generic restaurant logo.
+        category_image = CATEGORY_IMAGES.get(category, 'bijus-logo.png')
+        category_node = menu.setdefault(category, [{'IMG': "'./img/%s'" % category_image}])[0]
         if name in category_node:
             raise ValueError('Duplicate product name in category: ' + name)
-        category_node[name] = [{'IMG': "'./img/bijus-%s.jpg'" % product['id'],
+        # Prompt: generate images for missing tiles.
+        # Reason: prefer an actual product photo, but use the generated image when none is available.
+        image_name = (GENERATED_IMAGES.get(product['id']) if not product.get('image') else None) or 'bijus-%s.jpg' % product['id']
+        category_node[name] = [{'IMG': "'./img/%s'" % image_name,
                                 'OPTIONS': product['options']}]
         tree.setdefault(category, []).append({'name': name, 'optionGroups': [
             ', '.join(group['choices']) for group in product['options']]})
@@ -113,8 +166,12 @@ def main():
         emit('progress', phase='options', done=i, total=len(products), detail=product['name'])
     menu, tree = build_menu(products)
     os.makedirs(args.out, exist_ok=True)
+    # Prompt: generate images for missing tiles.
+    # Reason: record the generated image fallback in regenerated menu files too.
     with open(os.path.join(args.out, 'MainItems.js'), 'w', encoding='utf-8') as output:
-        output.write('// Prompt: mirror the Bij Us menu for BijTech.\n// Reason: expose its products and independent customization choices.\nAllMainItems = ' + json.dumps(menu, ensure_ascii=False, indent='\t') + ';\n')
+        # Prompt: skip "Drankje erbij?" and "Iets zoets erbij?" from the scrape action.
+        # Reason: record why those upsell groups are omitted in the generated menu.
+        output.write('// Prompt: skip "Drankje erbij?" and "Iets zoets erbij?" from the scrape action.\n// Reason: omit upsell choice groups while keeping drinks and sweets as separate products.\n// Prompt: missing images on the front page. Reason: preserve category artwork when the menu is regenerated.\n// Prompt: generate images for missing tiles. Reason: use generated croissant photos where Bij Us has no image.\n// Prompt: mirror the Bij Us menu for BijTech.\n// Reason: expose its products and independent customization choices.\nAllMainItems = ' + json.dumps(menu, ensure_ascii=False, indent='\t') + ';\n')
     emit('phase_done', phase='options', elapsed=round(time.time() - start, 2))
     emit('tree', categories=tree)
     if not args.no_images:

@@ -1,8 +1,13 @@
+// Prompt: let order choices be part of a detail/summary block in the issue and let the order system read it.
+// Reason: decode the same issue format as the website, including existing plain-text orders.
+const { parseIssueBody } = require('../order-format.js');
 function ordersFromIssues(issues) {
   const orders = [];
   for (const issue of issues) {
     if (issue.pull_request || !issue.body) continue;
-    const items = String(issue.body).split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+    let items;
+    try { items = parseIssueBody(issue.body); }
+    catch (error) { throw new Error(`Cannot read order ${issue.number ? '#' + issue.number : issue.title || '(untitled)'}: ${error.message}`); }
     if (items.length) orders.push({ customer: String(issue.title || 'Unknown customer'), items });
   }
   return orders;

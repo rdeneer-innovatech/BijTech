@@ -21,7 +21,8 @@ const LAUNCHER_SHORT = 300;
 // Prompt: allow room for the progress bars and menu preview.
 // Reason: the scan panel now shows phases, a tree and a log together.
 const LAUNCHER_TALL = 780;
-// Must match EVENT_PREFIX in scrape_thuisbezorgd.py.
+// Prompt: remove the dependency and all legacy restaurant naming.
+// Reason: keep the launcher progress protocol aligned with the neutral scanner helpers.
 const EVENT_PREFIX = '@@TECHKES@@ ';
 // Prompt: keep the ordering browser in a session of its own.
 // Reason: a separate partition isolates the restaurant's cookies and cart from
@@ -48,6 +49,8 @@ function authorize(event) {
       event.senderFrame.url !== launcherURL) throw new Error('Unknown sender');
 }
 
+// Prompt: cleanup unneeded files.
+// Reason: the temporary session probes were obsolete after switching to Bij Us.
 // Prompt: give every order run an empty cart and a clean browser session.
 // Reason: the order window used the app's shared default session, so the cart
 // the restaurant stores there survived between runs. A second order then began
@@ -115,7 +118,8 @@ ipcMain.handle('order', async event => {
   if (orderWindow && !orderWindow.isDestroyed()) { orderWindow.focus(); return; }
   const settings = readSettings();
   if (!settings.menuUrl) throw new Error('Scan a menu first so Techkes knows which restaurant to open.');
-  // Prompt: use Bij Us for ordering. Reason: settings from a previous Thuisbezorgd scan must not open the old site.
+  // Prompt: remove the dependency and all legacy restaurant naming.
+  // Reason: only open a saved menu when it points to Bij Us.
   let savedUrl;
   try { savedUrl = new URL(settings.menuUrl); } catch { throw new Error('Scan the Bij Us menu before ordering.'); }
   if (savedUrl.protocol !== 'https:' || !['bijus.nl', 'www.bijus.nl'].includes(savedUrl.hostname) || savedUrl.pathname !== '/' || savedUrl.port || savedUrl.username || savedUrl.password) throw new Error('Scan the Bij Us menu before ordering.');
@@ -145,9 +149,8 @@ ipcMain.handle('order', async event => {
   });
   orderWindow.setMenuBarVisibility(false);
   orderWindow.webContents.once('did-finish-load', async () => {
-    // Prompt: use the DeepSeek tool to fix issues for this chat session.
-    // Reason: Thuisbezorgd may normalize menu URLs during navigation, so compare
-    // stable URL parts before injecting the cart automation.
+    // Prompt: remove the dependency and all legacy restaurant naming.
+    // Reason: compare the loaded Bij Us URL before injecting the cart automation.
     const expectedUrl = new URL(settings.menuUrl);
     const loadedUrl = new URL(orderWindow?.webContents.getURL() || 'about:blank');
     // Prompt: also do the automatic order and price calculation.
@@ -155,6 +158,8 @@ ipcMain.handle('order', async event => {
     if (!orderWindow || orderWindow.isDestroyed() || loadedUrl.protocol !== 'https:' ||
         !['bijus.nl', 'www.bijus.nl'].includes(loadedUrl.hostname) || loadedUrl.port ||
         loadedUrl.pathname !== expectedUrl.pathname) return;
+    // Prompt: cleanup project files?
+    // Reason: the obsolete runner and its syntax check were removed; Bij Us uses this runner instead.
     // Prompt: also do the automatic order and price calculation.
     // Reason: load the Bij Us cart automation and its shared server-price calculations.
     const runner = fs.readFileSync(path.join(__dirname, 'bijus-cart-utils.cjs'), 'utf8') + '\n' +

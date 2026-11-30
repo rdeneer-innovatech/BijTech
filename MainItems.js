@@ -1,10 +1,14 @@
+// Prompt: skip "Drankje erbij?" and "Iets zoets erbij?" from the scrape action.
+// Reason: omit upsell choice groups while keeping drinks and sweets as separate products.
+// Prompt: missing images on the front page. Reason: preserve category artwork when the menu is regenerated.
+// Prompt: generate images for missing tiles. Reason: use generated croissant photos where Bij Us has no image.
 // Prompt: mirror the Bij Us menu for BijTech.
 // Reason: expose its products and independent customization choices.
 AllMainItems = {
 	"IMG": "./img/bijus-logo.png",
 	"Warme broodjes": [
 		{
-			"IMG": "'./img/bijus-logo.png'",
+			"IMG": "'./img/category-warme-broodjes.png'",
 			"Broodje B.C.L.T.C.": [
 				{
 					"IMG": "'./img/bijus-13.jpg'",
@@ -34,43 +38,6 @@ AllMainItems = {
 								"Zonder spek",
 								"Zonder saus"
 							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
-							]
 						}
 					]
 				}
@@ -97,43 +64,6 @@ AllMainItems = {
 								"Krokante uitjes",
 								"Augurk",
 								"Jalapeño"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
 							]
 						}
 					]
@@ -167,43 +97,6 @@ AllMainItems = {
 								"Zonder kaas",
 								"Zonder kalkoenspek",
 								"Zonder saus"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
 							]
 						}
 					]
@@ -239,43 +132,6 @@ AllMainItems = {
 								"Zonder jalapeño",
 								"Zonder nachos"
 							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
-							]
 						}
 					]
 				}
@@ -307,43 +163,6 @@ AllMainItems = {
 								"Zonder rode ui",
 								"Zonder krokante ui"
 							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
-							]
 						}
 					]
 				}
@@ -372,43 +191,6 @@ AllMainItems = {
 							"choices": [
 								"Zonder atjar",
 								"Zonder krokante ui"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
 							]
 						}
 					]
@@ -441,43 +223,6 @@ AllMainItems = {
 								"Zonder ui",
 								"Zonder parmezaan"
 							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
-							]
 						}
 					]
 				}
@@ -500,43 +245,6 @@ AllMainItems = {
 								"Kaas",
 								"Kalkoenspek (halal)",
 								"Champignon"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
 							]
 						}
 					]
@@ -567,43 +275,6 @@ AllMainItems = {
 								"Zonder ui",
 								"Zonder augurk",
 								"Zonder jalapeño"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
 							]
 						}
 					]
@@ -637,43 +308,6 @@ AllMainItems = {
 								"Zonder komkommer",
 								"Zonder ui"
 							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
-							]
 						}
 					]
 				}
@@ -704,43 +338,6 @@ AllMainItems = {
 								"Zonder ui",
 								"Zonder augurk"
 							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
-							]
 						}
 					]
 				}
@@ -749,7 +346,7 @@ AllMainItems = {
 	],
 	"Koude broodjes": [
 		{
-			"IMG": "'./img/bijus-logo.png'",
+			"IMG": "'./img/category-koude-broodjes.png'",
 			"Broodje carpaccio": [
 				{
 					"IMG": "'./img/bijus-2.jpg'",
@@ -776,43 +373,6 @@ AllMainItems = {
 								"Zonder rucola",
 								"Zonder pijnboompitten",
 								"Zonder parmezaan"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
 							]
 						}
 					]
@@ -846,43 +406,6 @@ AllMainItems = {
 								"Zonder ham",
 								"Zonder kaas"
 							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
-							]
 						}
 					]
 				}
@@ -915,43 +438,6 @@ AllMainItems = {
 								"Zonder kip",
 								"Zonder kaas"
 							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
-							]
 						}
 					]
 				}
@@ -981,43 +467,6 @@ AllMainItems = {
 								"Zonder tomaat",
 								"Zonder komkommer",
 								"Zonder ui"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
 							]
 						}
 					]
@@ -1049,43 +498,6 @@ AllMainItems = {
 								"Zonder ui",
 								"Zonder augurk"
 							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
-							]
 						}
 					]
 				}
@@ -1115,43 +527,6 @@ AllMainItems = {
 								"Zonder sla",
 								"Zonder tomaat",
 								"Zonder pijnboompitten"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
 							]
 						}
 					]
@@ -1183,43 +558,6 @@ AllMainItems = {
 								"Zonder sla",
 								"Zonder augurk",
 								"Zonder kalkoenspek"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
 							]
 						}
 					]
@@ -1253,43 +591,6 @@ AllMainItems = {
 								"Zonder olijfolie",
 								"Zonder balsamico"
 							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
-							]
 						}
 					]
 				}
@@ -1308,48 +609,11 @@ AllMainItems = {
 						{
 							"type": "checkbox",
 							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
 								"Zonder tomaat",
 								"Zonder komkommer",
 								"Zonder pijnboompitten",
 								"Zonder rucola",
 								"Zonder olijfolie"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
 							]
 						}
 					]
@@ -1381,43 +645,6 @@ AllMainItems = {
 								"Zonder ui",
 								"Zonder rucola"
 							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
-							]
 						}
 					]
 				}
@@ -1448,43 +675,6 @@ AllMainItems = {
 							"choices": [
 								"Zonder walnoten",
 								"Zonder honing"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
 							]
 						}
 					]
@@ -1519,43 +709,6 @@ AllMainItems = {
 								"Zonder rucola",
 								"Zonder balsamico"
 							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
-							]
 						}
 					]
 				}
@@ -1576,43 +729,6 @@ AllMainItems = {
 							"choices": [
 								"Zonder komkommer",
 								"Zonder rucola"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
 							]
 						}
 					]
@@ -1641,43 +757,6 @@ AllMainItems = {
 								"Augurk",
 								"Jalapeño"
 							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
-							]
 						}
 					]
 				}
@@ -1704,43 +783,6 @@ AllMainItems = {
 								"Krokante uitjes",
 								"Augurk",
 								"Jalapeño"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
 							]
 						}
 					]
@@ -1771,43 +813,6 @@ AllMainItems = {
 								"Zonder ui",
 								"Zonder peper",
 								"Zonder zout"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
 							]
 						}
 					]
@@ -1840,43 +845,6 @@ AllMainItems = {
 								"Zonder zout",
 								"Zonder peper"
 							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Verse jus d'orange 250 ml",
-								"Verse jus d'orange 500ml",
-								"Coca Cola",
-								"Coca Cola Zero",
-								"Fanta Orange",
-								"Seven Up",
-								"Redbull",
-								"Red Bull Suikervrij",
-								"Red Bull Pink Edition",
-								"Red Bull Sea Blue Edition",
-								"Lipton Ice Tea",
-								"Lipton Ice Tea Green",
-								"Lipton Ice Tea Peach",
-								"Chaudfontaine Rood",
-								"Chaudfontaine Blauw"
-							]
-						},
-						{
-							"type": "checkbox",
-							"choices": [
-								"Red Velvet Muffin",
-								"Chocolade Muffin",
-								"Speculoos Caramel Muffin",
-								"Appel-Kaneel Muffin",
-								"Luikse Suikerwafel",
-								"Luikse suikerwafel Nutella",
-								"Poffertjes met poedersuiker",
-								"Poffertjes met Nutella",
-								"Poffertjes met stroop",
-								"Croissant",
-								"Croissant met aardbeienjam",
-								"Croissant met Nutella"
-							]
 						}
 					]
 				}
@@ -1885,7 +853,7 @@ AllMainItems = {
 	],
 	"Zoetigheden": [
 		{
-			"IMG": "'./img/bijus-logo.png'",
+			"IMG": "'./img/category-zoetigheden.png'",
 			"Red Velvet muffin": [
 				{
 					"IMG": "'./img/bijus-43.jpg'",
@@ -1948,13 +916,13 @@ AllMainItems = {
 			],
 			"Croissant met aardbeienjam": [
 				{
-					"IMG": "'./img/bijus-67.jpg'",
+					"IMG": "'./img/generated-bijus-67.png'",
 					"OPTIONS": []
 				}
 			],
 			"Croissant met Nutella": [
 				{
-					"IMG": "'./img/bijus-68.jpg'",
+					"IMG": "'./img/generated-bijus-68.png'",
 					"OPTIONS": []
 				}
 			]
@@ -1962,7 +930,7 @@ AllMainItems = {
 	],
 	"Frisdranken": [
 		{
-			"IMG": "'./img/bijus-logo.png'",
+			"IMG": "'./img/category-frisdranken.png'",
 			"Verse jus d'orange 250 ml": [
 				{
 					"IMG": "'./img/bijus-47.jpg'",

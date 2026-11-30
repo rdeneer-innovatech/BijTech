@@ -19,6 +19,10 @@ assert.deepEqual(allocateDelivery([], 0), []);
 // Reason: exercise the complete runner with a server-priced merged line and reject an unknown choice before posting.
 const fs = require('node:fs');
 const vm = require('node:vm');
+// Prompt: let the order system read options from issue detail/summary blocks.
+// Reason: exercise the decoded issue data through the cart automation itself.
+const { formatIssueBody } = require('./order-format.js');
+const { ordersFromIssues } = require('./electron/orders.cjs');
 const runner = fs.readFileSync(require('node:path').join(__dirname, 'electron/bijus-order-runner.js'), 'utf8');
 async function runAutomation(items) {
   const logs = [];
@@ -37,6 +41,7 @@ async function runAutomation(items) {
   const document = { createElement: element, body: { append() {} }, querySelectorAll: () => [dish] };
   const siteCart = { init() {}, applyPricedCart() {} };
   let posted = 0;
+  const postedProducts = [];
   const empty = () => ({ products: [], lines: [], postcode: '6222', preparationDate: today.split('-').reverse().join('-'), deliveryCosts: 1, total: 1 });
   const fetch = async (url, options) => {
     if (url.startsWith('/order/delivery')) return { ok: true, text: async () => 'delivery' };
@@ -46,6 +51,7 @@ async function runAutomation(items) {
     if (url === '/cart/products') {
       posted++;
       const product = JSON.parse(options.body.get('product'));
+      postedProducts.push(product);
       return { ok: true, json: async () => ({ products: [{ ...product, itemIndex: 0, aantal: posted }],
         lines: [{ itemIndex: 0, amountWithCharges: posted * 5.15 }], deliveryCosts: 1, total: posted * 5.15 + 1 }) };
     }
@@ -56,15 +62,18 @@ async function runAutomation(items) {
       translation: { init() {} }, techkesOrder: { progress: update => logs.push(update) },
       techkesOrderData: { orders: items, address: '6222 AB', account: null } } };
   await vm.runInNewContext(runner, context);
-  return { posted, logs };
+  return { posted, postedProducts, logs };
 }
 
 (async () => {
-  const success = await runAutomation([
-    { customer: 'a', items: ['Warme broodjes\\Lunch\\Wit'] },
-    { customer: 'b', items: ['Warme broodjes\\Lunch\\Wit'] }
-  ]);
+  // Prompt: let the order system read options from issue detail/summary blocks.
+  // Reason: confirm both the new format and an existing plain-text issue add the requested option.
+  const success = await runAutomation(ordersFromIssues([
+    { title: 'a', body: formatIssueBody(['Warme broodjes\\Lunch\\Wit']) },
+    { title: 'b', body: 'Warme broodjes\\Lunch\\Wit' }
+  ]));
   assert.equal(success.posted, 2);
+  assert(success.postedProducts.every(product => product.opties[0].naam === 'Wit'));
   assert(success.logs.some(line => line.detail.includes('a: EUR 5.15 items + EUR 0.50 delivery = EUR 5.65')));
   assert(success.logs.some(line => line.detail.includes('b: EUR 5.15 items + EUR 0.50 delivery = EUR 5.65')));
   const failure = await runAutomation([{ customer: 'a', items: ['Warme broodjes\\Lunch\\Onbekend'] }]);

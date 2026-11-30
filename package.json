@@ -5,7 +5,7 @@
   "main": "electron/main.cjs",
   "scripts": {
     "start": "node electron/start.cjs",
-    "test": "node --check electron/main.cjs && node --check electron/preload.cjs && node --check electron/order-preload.cjs && node --check electron/order-pricing.cjs && node --check electron/order-account.cjs && node --check electron/launcher.js && node --check electron/order-runner.js && node --check electron/bijus-order-runner.js && node --check electron/bijus-cart-utils.cjs && node --check electron/start.cjs && node test_orders.cjs && node test_bijus_order.cjs"
+    "test": "node --check order-format.js && node --check electron/main.cjs && node --check electron/preload.cjs && node --check electron/order-preload.cjs && node --check electron/order-pricing.cjs && node --check electron/order-account.cjs && node --check electron/launcher.js && node --check electron/bijus-order-runner.js && node --check electron/bijus-cart-utils.cjs && node --check electron/start.cjs && node test_orders.cjs && node test_bijus_order.cjs && node test_order_format.cjs"
   },
   "devDependencies": {
     "electron": "44.3.0",
